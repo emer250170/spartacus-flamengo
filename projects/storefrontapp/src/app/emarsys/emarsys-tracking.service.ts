@@ -13,6 +13,10 @@ import {
   WindowRef,
 } from '@spartacus/core';
 import { Order, OrderFacade } from '@spartacus/order/root';
+import {
+  EMARSYS_RECO_CONTAINER,
+  EmarsysCategoriaService,
+} from './emarsys-categoria.service';
 import { UserAccountFacade } from '@spartacus/user/account/root';
 import {
   Observable,
@@ -49,6 +53,10 @@ const ESPERA_MS = 5000;
 const MAX_NIVEIS = 4;
 /** Pedidos já enviados nesta aba (o F5 na confirmação não manda a compra de novo) */
 const CHAVE_COMPRAS = 'fla-emarsys-compras';
+/** Produtos pedidos ao Predict na categoria (o banner mostra até 8) */
+const RECO_LIMITE = 8;
+/** Espera pelo elemento do recommend (o banner da categoria o desenha) */
+const RECO_ESPERA_MS = 2000;
 /** localStorage['fla-emarsys-debug'] = '1' mostra no console cada comando enviado */
 const CHAVE_DEBUG = 'fla-emarsys-debug';
 
@@ -65,7 +73,9 @@ const CHAVE_DEBUG = 'fla-emarsys-debug';
  * - `category`: página de categoria, com o caminho completo do catálogo exportado
  *   (`GET /emarsys/categorias`; sem ele, o nome da categoria como na tela);
  * - `searchTerm`: página de busca;
- * - `purchase`: confirmação do pedido (uma vez por pedido).
+ * - `purchase`: confirmação do pedido (uma vez por pedido);
+ * - `recommend` (lógica `CATEGORY`): na categoria, os produtos recomendados que o
+ *   banner da categoria (`EmarsysBannerCategoriaComponent`) desenha.
  *
  * Mudança no carrinho sem trocar de página (gaveta do carrinho) manda
  * `cart` + `go` de novo.
@@ -87,6 +97,7 @@ export class EmarsysTrackingService implements OnDestroy {
   protected occEndpoints = inject(OccEndpointsService);
   protected winRef = inject(WindowRef);
   protected platformId = inject(PLATFORM_ID);
+  protected categoriaService = inject(EmarsysCategoriaService);
 
   protected subscription = new Subscription();
   protected baseCache = new Map<string, Observable<string>>();
@@ -146,6 +157,7 @@ export class EmarsysTrackingService implements OnDestroy {
       const route = s.state.semanticRoute ?? '';
       const params = s.state.params ?? {};
       const query = s.state.queryParams ?? {};
+      this.categoriaService.limpar();
 
       const email = await this.emailDoTorcedor();
       if (email) {
@@ -189,6 +201,20 @@ export class EmarsysTrackingService implements OnDestroy {
           (await this.nomeDaCategoria());
         if (categoria) {
           comandos.push(['category', categoria]);
+          if (await this.esperarElemento(EMARSYS_RECO_CONTAINER)) {
+            const codigo = String(params['categoryCode'] ?? '');
+            comandos.push([
+              'recommend',
+              {
+                logic: 'CATEGORY',
+                containerId: EMARSYS_RECO_CONTAINER,
+                limit: RECO_LIMITE,
+                // a loja desenha os cards (no visual dela) a partir da resposta
+                success: (SC: { page?: { products?: unknown } }) =>
+                  this.categoriaService.receber(codigo, SC?.page?.products),
+              },
+            ]);
+          }
         }
       } else if (route === 'search' && params['query']) {
         comandos.push(['searchTerm', decodeURIComponent(params['query'])]);
@@ -331,6 +357,27 @@ export class EmarsysTrackingService implements OnDestroy {
       ),
       undefined
     );
+  }
+
+  /** O elemento aparece na página em até RECO_ESPERA_MS? */
+  protected esperarElemento(id: string): Promise<boolean> {
+    const doc = this.winRef.document;
+    if (!doc) {
+      return Promise.resolve(false);
+    }
+    return new Promise((resolve) => {
+      const inicio = Date.now();
+      const olhar = () => {
+        if (doc.getElementById(id)) {
+          resolve(true);
+        } else if (Date.now() - inicio > RECO_ESPERA_MS) {
+          resolve(false);
+        } else {
+          setTimeout(olhar, 100);
+        }
+      };
+      olhar();
+    });
   }
 
   /** Primeiro valor da fonte; se demorar, o valor padrão */

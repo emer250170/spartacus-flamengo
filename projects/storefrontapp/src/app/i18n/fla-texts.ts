@@ -578,6 +578,11 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'sb.aria': 'Você é sócio-torcedor {plan}',
     'sb.ticket': '{d}% no ingresso',
     'sb.store': '{d}% na loja',
+
+    // banner do Emarsys nas categorias (recomendações do Predict)
+    'emr.recos': 'Recomendados para você em {categoria}',
+    'emr.recos.nome': '{nome}, separamos para você em {categoria}',
+    'emr.recos.fonte': 'Recomendações personalizadas pelo SAP Emarsys',
     'sb.suspended': 'Benefícios suspensos',
     'sb.suspendedHint':
       'Mensalidade em atraso: regularize em Meu sócio-torcedor',
@@ -2331,6 +2336,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'sb.aria': 'You are a {plan} member',
     'sb.ticket': '{d}% off tickets',
     'sb.store': '{d}% off in the store',
+
+    'emr.recos': 'Recommended for you in {categoria}',
+    'emr.recos.nome': '{nome}, picked for you in {categoria}',
+    'emr.recos.fonte': 'Personalized recommendations by SAP Emarsys',
     'sb.suspended': 'Benefits suspended',
     'sb.suspendedHint': 'Overdue payment: settle it in My membership',
     'st.priority': 'buying priority',
