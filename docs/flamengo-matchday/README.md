@@ -1092,6 +1092,11 @@ Acima da grade de produtos de toda página de categoria, o `EmarsysBannerCategor
   - `data-fla-publico="socio"` ou `"nao-socio"`: o bloco só aparece para esse público;
   - `<span data-fla="nome">Torcedor</span>`: a loja troca pelo primeiro nome de quem está logado
     (o texto do elemento fica para quem não está); também `data-fla="categoria"` e `data-fla="plano"`.
+- **Loja de página única** (10/12): a Web Channel lê o endereço da página só no carregamento e só então busca as
+  campanhas; na troca interna de página ela não busca de novo. Por isso o `EmarsysCategoriaCargaService` abre com
+  **carga completa** o clique num link para **outra** categoria (`/c/<código>`); filtros, ordem e páginas da mesma
+  categoria seguem internos. Desligar: `ATIVO = false` no serviço. A camada da Web Channel (`div[data-wps-guard]`,
+  absoluta) fica `position: static` na zona (PR #313).
 - **Recomendados para você**: na categoria, o rastreamento manda `recommend` (lógica `CATEGORY`,
   até 8 produtos) junto com o `category` e o `go`; a loja desenha os cards com a resposta
   (`success`), no visual da loja. Sem resposta do Predict, a faixa não aparece.
