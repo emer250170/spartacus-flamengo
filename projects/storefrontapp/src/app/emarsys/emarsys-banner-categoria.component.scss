@@ -2,7 +2,14 @@
 
 .fla-emarsys-categoria {
   display: block;
-  margin: 0 0 24px;
+  // respiro entre o título da categoria (faixa preta) e o banner
+  margin: 32px 0 24px;
+}
+
+@media (max-width: 767px) {
+  .fla-emarsys-categoria {
+    margin-top: 20px;
+  }
 }
 
 .fla-emarsys-banner {
