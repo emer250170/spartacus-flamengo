@@ -33,8 +33,10 @@ do Claude Docs).
 - O Emerson aprova o PR, **publica a loja** (front) e roda o **`ant all`** (back).
 - Não quebrar o que funciona: conferir antes, backup antes de gravar no servidor
   (`/backup/...`), testar depois na loja/Backoffice.
-- Senhas: nunca gravar em arquivo, commit ou memória. Pedir ao Emerson quando
-  precisar; login no HAC/Backoffice quem faz é ele (no navegador do Playwright).
+- Senhas: nunca gravar em arquivo, commit ou memória. O Claude não digita senha:
+  o login do Demo Cloud (entrar.democc.online) e o do HAC/Backoffice quem faz é o
+  Emerson, no navegador do Playwright. Para **dados e conteúdo não se pede login**:
+  usar o canal de SSH (seção "Canal de SSH").
 - Testes com escrita (carrinho, pedido, chamado, plano) só em **usuários de
   teste** (`torcedorN@example.com`), nunca em dados que o Emerson usa na demo
   (ex.: o carrinho do torcedor1). Registrar o que sobrou de teste.
@@ -48,10 +50,19 @@ do Claude Docs).
 | Loja (Spartacus) | https://spartacus-flamengo.democc.online/electronics-spa/pt/BRL |
 | OCC | https://api-flamengo.democc.online/occ/v2/electronics-spa (sempre `lang=pt&curr=BRL`) |
 | OAuth (OCC) | https://api-flamengo.democc.online/authorizationserver/oauth/token, cliente `mobile_android` / `secret` |
-| HAC | https://187.127.62.169:9105 (certificado autoassinado) |
-| Backoffice | https://187.127.62.169:9105/backoffice |
-| Integration API (OData) | https://187.127.62.169:9105/odata2webservices |
+| HAC | https://admin-flamengo.democc.online/ |
+| Backoffice | https://admin-flamengo.democc.online/backoffice/ |
+| SmartEdit | https://admin-flamengo.democc.online/smartedit/ |
+| Integration API (OData) | antes em `:9105/odata2webservices`; ver a nota abaixo |
 | Servidor | container Docker, Commerce em `/opt/sap/hybris`, extensão em `/opt/sap/hybris/bin/custom/flamengomatchday` |
+
+- **A porta 9105 não existe mais** (fechada em 12/11/2026; firewall só 80/443). Não usar
+  `https://187.127.62.169:9105` em nada novo.
+- Loja e admin ficam atrás do **login único "Demo Cloud"** (`entrar.democc.online`, desde
+  19/11/2026). A sessão dura 30 dias e vale para a loja e o admin; o HAC ainda pede o
+  usuário admin do Commerce depois dela.
+- O padrão `ODATA_URL` em `mcp/src/server.mjs` ainda aponta para a 9105: o MCP em uso
+  depende do `ODATA_URL` configurado. Conferir antes de mexer no MCP.
 
 Site `electronics-spa`, catálogo de produtos `flamengoProductCatalog`, conteúdo
 `electronics-spaContentCatalog` (Staged e Online), moeda BRL, depósito `warehouse_s`.
@@ -79,7 +90,7 @@ O resto é o Spartacus padrão: não mexer sem necessidade.
 - Textos padrão do Spartacus em inglês: sobrescrever em `i18n/pt-*.ts`.
 - Textos de conteúdo CMS (parágrafos, banners) em inglês: não é código; gravar o
   conteúdo `pt` do componente no catálogo de conteúdo, **Staged e Online**,
-  sem tocar no `en` (Groovy no HAC).
+  sem tocar no `en` (ImpEx pelo `impex-flamengo`, seção "Canal de SSH").
 - Armadilhas já vistas:
   - o tema pinta qualquer `<header>` de vermelho (`html header {... !important}`): usar `div`;
   - o CSS global do Spartacus posiciona `input[type=radio]` como `absolute`: resetar
@@ -157,7 +168,30 @@ depois do `ant all` (ler e gravar esses atributos pelo nome, como em `br.com.fla
   o Backoffice (aconteceu no PR #66).
 - O Backoffice do Emerson é usado em **português**: conferir rótulos e telas em pt.
 
+## Canal de SSH (MCP `ssh-sapcom`): dados e conteúdo sem login
+
+No começo de toda sessão, rodar `novidades` e `ajuda` (um comando por chamada,
+com `run-command`). O que está em `novidades` vale mais do que este arquivo.
+
+- **Ler** dados do Flamengo: `consulta flamengo SELECT ...` (FlexibleSearch, um SELECT,
+  atributos citados, até 100 linhas). Os tipos aceitos, incluindo os da extensão (jogos,
+  ingressos, sócio, Mengo): `consulta flamengo tipos`.
+- **Gravar** dados e conteúdo (CMS, planos, jogos, textos): ImpEx no repositório, numa
+  branch **enviada ao GitHub** (não precisa de merge), e então
+  1. `impex-flamengo testar <ramo> <caminho/arquivo.impex>`: importa e desfaz, mostra erros;
+  2. `impex-flamengo aplicar <ramo> <caminho/arquivo.impex>`: grava; só aceita o mesmo
+     conteúdo que passou no `testar` nas últimas 24 h.
+  São tarefas longas: acompanhar com `andamento <id> esperar`.
+- **Não pedir ao Emerson login no HAC** para ler ou gravar dados: esse caminho
+  substitui o console do HAC.
+- Continuam **fora** do canal (precisam do HAC logado pelo Emerson): Groovy livre,
+  deploy da extensão, parar, compilar e publicar o Flamengo.
+- Faltou um comando para o que é preciso: parar e dizer ao Emerson exatamente o que
+  faltou (não contornar pelo HAC nem com comandos avulsos).
+
 ### Rodar Groovy no HAC a partir de uma sessão
+
+Só para o que o canal de SSH não cobre (Groovy livre, deploy da extensão).
 
 Com o HAC aberto e logado no navegador do Playwright do notebook do Emerson
 (`browser_evaluate` na página do HAC):
@@ -225,6 +259,9 @@ async () => {
 
 ## Navegador (Playwright no notebook)
 
-- O HAC mostra "Sua conexão não é particular": o Emerson clica em Avançadas › Ir para… e faz o login.
+- O Playwright para na tela do Demo Cloud (`entrar.democc.online`): deixar a janela
+  nela e pedir ao Emerson para entrar uma vez (a sessão dura 30 dias). Depois, o HAC
+  (`https://admin-flamengo.democc.online/`) pede o usuário admin do Commerce, que também
+  é ele quem digita.
 - Se as ferramentas do Playwright sumirem da sessão, pedir ao Emerson para
   desvincular e vincular de novo o computador à conversa.
