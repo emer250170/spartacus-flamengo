@@ -35,6 +35,9 @@ import {
   EmarsysRecomendacao,
 } from './emarsys-categoria.service';
 
+/** Zona (seletor) das campanhas Embedded do Emarsys: #fla-emarsys-alvo */
+export const EMARSYS_BANNER_ALVO = 'fla-emarsys-alvo';
+
 /** Contexto que a loja oferece ao conteúdo do Emarsys (Web Channel) */
 export interface FlaEmarsysContexto {
   categoria: string;
@@ -48,9 +51,10 @@ export interface FlaEmarsysContexto {
 /**
  * Banner personalizado do Emarsys nas páginas de categoria, acima da grade de produtos.
  *
- * - `#fla-emarsys-banner`: espaço vazio que a campanha de **Web Channel** do Emarsys
- *   preenche (seletor da campanha). A loja não desenha banner próprio: se o Emarsys
- *   não mandar nada, o espaço some.
+ * - `#fla-emarsys-alvo`: zona da campanha **Embedded** de Web Channel do Emarsys (o
+ *   Emarsys troca este elemento pelo banner). Fica dentro de `#fla-emarsys-banner`, e a
+ *   loja recria um alvo vazio a cada troca de categoria (na loja de página única o
+ *   banner da categoria anterior não pode ficar). Sem campanha, o espaço some.
  * - Contexto para o conteúdo do Emarsys, no próprio elemento e em
  *   `window.FlaEmarsys`: `data-categoria`, `data-publico` (`socio` / `nao-socio`),
  *   `data-plano`, `data-logado`. No HTML da campanha:
@@ -147,10 +151,16 @@ export class EmarsysBannerCategoriaComponent
     }
     this.sub.add(
       this.contexto$.subscribe((ctx) => {
+        const novaCategoria = ctx?.categoria !== this.contexto?.categoria;
         this.contexto = ctx;
         this.publicar(ctx);
         // o elemento do banner só existe com contexto: espera o Angular desenhar
-        setTimeout(() => this.observar());
+        setTimeout(() => {
+          if (novaCategoria) {
+            this.novoAlvo();
+          }
+          this.observar();
+        });
       })
     );
   }
@@ -213,6 +223,21 @@ export class EmarsysBannerCategoriaComponent
     this.preencher();
   }
 
+  /** Limpa o banner da categoria anterior e põe a zona vazia para o Emarsys */
+  protected novoAlvo(): void {
+    const banner = this.banner?.nativeElement;
+    const doc = this.winRef.document;
+    if (!banner || !doc) {
+      return;
+    }
+    this.observer?.disconnect();
+    banner.innerHTML = '';
+    const alvo = doc.createElement('div');
+    alvo.id = EMARSYS_BANNER_ALVO;
+    alvo.className = 'fla-emarsys-alvo';
+    banner.appendChild(alvo);
+  }
+
   /** Reaplica nome/categoria/plano sempre que o Emarsys troca o conteúdo */
   protected observar(): void {
     const alvo = this.banner?.nativeElement;
@@ -249,7 +274,10 @@ export class EmarsysBannerCategoriaComponent
       }
       el.textContent = valores[campo] || el.getAttribute('data-fla-padrao') || '';
     });
-    alvo.classList.toggle('fla-emarsys-banner--vazio', !alvo.children.length);
+    const vazio =
+      !(alvo.textContent ?? '').trim() &&
+      !alvo.querySelector('img, picture, video, iframe, svg');
+    alvo.classList.toggle('fla-emarsys-banner--vazio', vazio);
     this.observer?.observe(alvo, { childList: true, subtree: true });
   }
 }

@@ -1076,7 +1076,7 @@ Acima da grade de produtos de toda página de categoria, o `EmarsysBannerCategor
 (`src/app/emarsys/`, outlet `CMSProductListComponent`, antes) abre espaço para o Emarsys:
 
 - **`#fla-emarsys-banner`**: fica vazio e escondido até a campanha de **Web Channel** do Emarsys
-  inserir o HTML nele (seletor da campanha: `#fla-emarsys-banner`, inserir dentro). A loja não
+  inserir o HTML nele (campanha **Embedded**, zona `#fla-emarsys-alvo`: o Emarsys troca a zona pelo banner, e a loja recria a zona vazia a cada troca de categoria). A loja não
   desenha banner próprio.
 - **Contexto da loja** para o conteúdo da campanha, no `<section class="fla-emarsys-categoria">`
   e em `window.FlaEmarsys` (evento `fla-emarsys-contexto` a cada mudança):
