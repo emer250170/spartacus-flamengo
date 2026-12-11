@@ -8,11 +8,18 @@
 .fla-emarsys-banner {
   display: block;
   width: 100%;
-  overflow: hidden;
   border-radius: 8px;
 
   &.fla-emarsys-banner--vazio {
     display: none;
+  }
+
+  // a Web Channel embrulha o conteúdo numa camada absoluta (data-wps-guard): a zona ficava
+  // com altura 0 e o banner por cima da página. Na zona, a camada entra no fluxo normal.
+  #fla-emarsys-alvo,
+  #fla-emarsys-alvo > [data-wps-guard] {
+    position: static !important;
+    width: 100%;
   }
 
   img {
