@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { OutletPosition, provideOutlet } from '@spartacus/storefront';
 import { FlaI18nModule } from '../i18n/fla-i18n.service';
 import { EmarsysBannerCategoriaComponent } from './emarsys-banner-categoria.component';
+import { EmarsysCategoriaCargaService } from './emarsys-categoria-carga.service';
 import { EmarsysTrackingService } from './emarsys-tracking.service';
 
 /**
@@ -25,7 +26,12 @@ import { EmarsysTrackingService } from './emarsys-tracking.service';
   ],
 })
 export class EmarsysModule {
-  constructor(tracking: EmarsysTrackingService) {
+  constructor(
+    tracking: EmarsysTrackingService,
+    categoriaCarga: EmarsysCategoriaCargaService
+  ) {
     tracking.iniciar();
+    // a Web Channel só busca campanhas na carga da página: categoria nova abre com carga completa
+    categoriaCarga.iniciar();
   }
 }
