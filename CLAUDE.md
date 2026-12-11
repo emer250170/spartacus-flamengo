@@ -33,8 +33,10 @@ do Claude Docs).
 - O Emerson aprova o PR, **publica a loja** (front) e roda o **`ant all`** (back).
 - Não quebrar o que funciona: conferir antes, backup antes de gravar no servidor
   (`/backup/...`), testar depois na loja/Backoffice.
-- Senhas: nunca gravar em arquivo, commit ou memória. Pedir ao Emerson quando
-  precisar; login no HAC/Backoffice quem faz é ele (no navegador do Playwright).
+- Senhas: nunca gravar em arquivo, commit ou memória. O Claude não digita senha:
+  o login do Demo Cloud (entrar.democc.online) e o do HAC/Backoffice quem faz é o
+  Emerson, no navegador do Playwright. Para **dados, conteúdo e Groovy não se pede
+  login no hAC**: usar o canal de SSH (seção "Canal de SSH").
 - Testes com escrita (carrinho, pedido, chamado, plano) só em **usuários de
   teste** (`torcedorN@example.com`), nunca em dados que o Emerson usa na demo
   (ex.: o carrinho do torcedor1). Registrar o que sobrou de teste.
@@ -48,10 +50,19 @@ do Claude Docs).
 | Loja (Spartacus) | https://spartacus-flamengo.democc.online/electronics-spa/pt/BRL |
 | OCC | https://api-flamengo.democc.online/occ/v2/electronics-spa (sempre `lang=pt&curr=BRL`) |
 | OAuth (OCC) | https://api-flamengo.democc.online/authorizationserver/oauth/token, cliente `mobile_android` / `secret` |
-| HAC | https://187.127.62.169:9105 (certificado autoassinado) |
-| Backoffice | https://187.127.62.169:9105/backoffice |
-| Integration API (OData) | https://187.127.62.169:9105/odata2webservices |
+| HAC | https://admin-flamengo.democc.online/ |
+| Backoffice | https://admin-flamengo.democc.online/backoffice/ |
+| SmartEdit | https://admin-flamengo.democc.online/smartedit/ |
+| Integration API (OData) | antes em `:9105/odata2webservices`; ver a nota abaixo |
 | Servidor | container Docker, Commerce em `/opt/sap/hybris`, extensão em `/opt/sap/hybris/bin/custom/flamengomatchday` |
+
+- **A porta 9105 não existe mais** (fechada em 12/11/2026; firewall só 80/443). Não usar
+  `https://187.127.62.169:9105` em nada novo.
+- Loja e admin ficam atrás do **login único "Demo Cloud"** (`entrar.democc.online`, desde
+  19/11/2026). A sessão dura 30 dias e vale para a loja e o admin; o HAC ainda pede o
+  usuário admin do Commerce depois dela.
+- O padrão `ODATA_URL` em `mcp/src/server.mjs` ainda aponta para a 9105: o MCP em uso
+  depende do `ODATA_URL` configurado. Conferir antes de mexer no MCP.
 
 Site `electronics-spa`, catálogo de produtos `flamengoProductCatalog`, conteúdo
 `electronics-spaContentCatalog` (Staged e Online), moeda BRL, depósito `warehouse_s`.
@@ -79,7 +90,7 @@ O resto é o Spartacus padrão: não mexer sem necessidade.
 - Textos padrão do Spartacus em inglês: sobrescrever em `i18n/pt-*.ts`.
 - Textos de conteúdo CMS (parágrafos, banners) em inglês: não é código; gravar o
   conteúdo `pt` do componente no catálogo de conteúdo, **Staged e Online**,
-  sem tocar no `en` (Groovy no HAC).
+  sem tocar no `en` (`impex-flamengo` ou `groovy-flamengo`, seção "Canal de SSH").
 - Armadilhas já vistas:
   - o tema pinta qualquer `<header>` de vermelho (`html header {... !important}`): usar `div`;
   - o CSS global do Spartacus posiciona `input[type=radio]` como `absolute`: resetar
@@ -127,7 +138,9 @@ O resto é o Spartacus padrão: não mexer sem necessidade.
 
 ### Deploy do backend (sem acesso ao servidor)
 
-O código vai para o servidor **pelo HAC**; o Emerson só para, roda `ant all` e sobe.
+O código vai para o servidor pelo **`groovy-flamengo`** (seção "Canal de SSH"): o script
+gerado é commitado num ramo, enviado ao GitHub e rodado por lá. O Emerson só para, roda
+`ant all` e sobe.
 
 ```bash
 # 1. conferir que o servidor está na versão BASE (normalmente origin/flamengo antes do merge)
@@ -137,14 +150,17 @@ python3 backend/hac-deploy/gerar.py --base origin/flamengo --head <branch-do-PR>
 python3 backend/hac-deploy/gerar.py --base origin/flamengo --head <branch-do-PR> --rotulo prNN --modo aplicar --saida /tmp/aplicar.groovy
 # auditoria a qualquer momento (servidor == repositório?)
 python3 backend/hac-deploy/gerar.py --auditar origin/flamengo --saida /tmp/auditoria.groovy
+# rodar: commitar o .groovy num ramo (pode ser de rascunho), push, e
+#   groovy-flamengo testar <ramo> <caminho/arquivo.groovy>
+# o deploy grava em disco já no 'testar' (o md5 conferido protege); 'aplicar' só se precisar de commit=true
 ```
 
 Depois do `ant all`: se mudou `items.xml` ou ImpEx de `essentialdata`, fazer o
 Update no HAC (Platform › Update). Verificar no Backoffice/loja.
 
 Antes do PR, conferir a compilação das classes novas ou alteradas no próprio servidor (não grava nada):
-`python3 backend/hac-deploy/compilar.py <arquivos .java> --saida /tmp/compilar.groovy` e rodar pelo
-`<input type=file>` no HAC. Classes do Backoffice (`backoffice/src`): `--backoffice` (põe o ZK do Backoffice na frente; sem
+`python3 backend/hac-deploy/compilar.py <arquivos .java> --saida /tmp/compilar.groovy` e rodar com
+`groovy-flamengo testar` (script até 1,5 MB). Classes do Backoffice (`backoffice/src`): `--backoffice` (põe o ZK do Backoffice na frente; sem
 isso aparecem centenas de erros de ZK antigo), junto com as interfaces novas do núcleo que elas usam. Compila contra o que está instalado: classe que usa modelo de tipo novo só compila
 depois do `ant all` (ler e gravar esses atributos pelo nome, como em `br.com.flamengo.matchday.mcp`).
 
@@ -157,32 +173,41 @@ depois do `ant all` (ler e gravar esses atributos pelo nome, como em `br.com.fla
   o Backoffice (aconteceu no PR #66).
 - O Backoffice do Emerson é usado em **português**: conferir rótulos e telas em pt.
 
-### Rodar Groovy no HAC a partir de uma sessão
+## Canal de SSH (MCP `ssh-sapcom`): o hAC do Flamengo sem login
 
-Com o HAC aberto e logado no navegador do Playwright do notebook do Emerson
-(`browser_evaluate` na página do HAC):
+No começo de toda sessão, rodar `novidades` e `ajuda` (um comando por chamada,
+com `run-command`). O que está em `novidades` vale mais do que este arquivo.
+**Não pedir ao Emerson login no hAC** para ler dados, gravar dados ou rodar Groovy:
+estes três comandos substituem o console do hAC.
 
-```js
-async () => {
-  const csrf = document.querySelector('meta[name="_csrf"]').content;
-  const r = await fetch('/console/scripting/execute', { method: 'POST',
-    headers: { 'X-CSRF-TOKEN': csrf, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-    body: new URLSearchParams({ script: SCRIPT, scriptType: 'groovy', commit: 'false' }) });
-  const j = await r.json(); return j.executionResult + (j.stacktraceText || '');
-}
-```
-
-- `commit: 'false'` = teste (transação desfeita); `'true'` grava. Escrita em disco
-  (deploy) acontece nos dois modos.
-- Sempre rodar primeiro em modo de leitura/teste e mostrar o que vai mudar.
-- Groovy do HAC: `Date.format(...)` não existe, usar `java.text.SimpleDateFormat`.
-- ImpEx com `$` (macros, `$START_USERRIGHTS`): passar o texto em base64 e importar
-  com `ImportConfig` + `importService.importData`, para evitar escape.
-- Texto com acento dentro do Groovy montado por código: usar escapes Unicode (`\u00e1` para á, `\u00e7` para ç).
-- Script grande (dezenas de KB, ex.: checagem de compilação): gravar o `.groovy` no notebook
-  (`C:\Users\I844870\Downloads\flamengo-hac\`, um nome novo a cada versão), criar um `<input type=file>`
-  na página do HAC e usar `page.setInputFiles` no `browser_run_code_unsafe` para ler o texto e postar no
-  `/console/scripting/execute`.
+- **Ler** dados: `consulta flamengo SELECT ...` (FlexibleSearch, um SELECT, atributos
+  citados, até 100 linhas). Tipos aceitos, incluindo os da extensão (jogos, ingressos,
+  sócio, Mengo): `consulta flamengo tipos`.
+- **Gravar** dados e conteúdo (CMS, planos, jogos, textos): ImpEx no repositório e
+  1. `impex-flamengo testar <ramo> <caminho/arquivo.impex>`: importa e desfaz, mostra erros;
+  2. `impex-flamengo aplicar <ramo> <caminho/arquivo.impex>`: grava.
+- **Groovy** (o que antes ia no console do hAC: leitura, auditoria, deploy da extensão pelo
+  `gerar.py`, conferência de compilação pelo `compilar.py`, texto de CMS):
+  1. `groovy-flamengo testar <ramo> <caminho/arquivo.groovy>`: roda com commit=false;
+  2. `groovy-flamengo aplicar <ramo> <caminho/arquivo.groovy>`: roda com commit=true.
+  Script só de leitura: basta o `testar`. **Atenção:** arquivo em disco, processo externo,
+  e-mail e linha de execução própria acontecem de verdade **também no `testar`**.
+  Saída inteira: `groovy-flamengo saida [parte]` (a tarefa mostra só as 30 últimas linhas).
+- Regras comuns:
+  - o arquivo tem de estar **num ramo enviado ao GitHub** antes (pode ser de rascunho;
+    não precisa de merge; Groovy até 1,5 MB);
+  - sempre **testar antes de aplicar**: o `aplicar` só aceita o mesmo conteúdo que passou
+    no `testar` nas últimas 24 h;
+  - são tarefas longas: acompanhar com `andamento <id> esperar`.
+- Continuam **com o Emerson**: parar, compilar (`ant all`), subir e publicar o Flamengo
+  (e o Update do sistema no hAC, quando muda `items.xml`).
+- Faltou um comando para o que é preciso: parar e dizer ao Emerson exatamente o que
+  faltou (não contornar pelo hAC nem com comandos avulsos).
+- Dicas de Groovy do Commerce (valem nos scripts do `groovy-flamengo`):
+  - `Date.format(...)` não existe: usar `java.text.SimpleDateFormat`;
+  - ImpEx com `$` (macros, `$START_USERRIGHTS`) dentro de Groovy: texto em base64 e
+    `ImportConfig` + `importService.importData` (ou, melhor, um `.impex` pelo `impex-flamengo`);
+  - texto com acento montado por código: escapes Unicode (`\u00e1` para á, `\u00e7` para ç).
 
 ## Integration API (OData) e MCP
 
@@ -225,6 +250,9 @@ async () => {
 
 ## Navegador (Playwright no notebook)
 
-- O HAC mostra "Sua conexão não é particular": o Emerson clica em Avançadas › Ir para… e faz o login.
+- O Playwright para na tela do Demo Cloud (`entrar.democc.online`): deixar a janela
+  nela e pedir ao Emerson para entrar uma vez (a sessão dura 30 dias). Depois, o HAC
+  (`https://admin-flamengo.democc.online/`) pede o usuário admin do Commerce, que também
+  é ele quem digita.
 - Se as ferramentas do Playwright sumirem da sessão, pedir ao Emerson para
   desvincular e vincular de novo o computador à conversa.
