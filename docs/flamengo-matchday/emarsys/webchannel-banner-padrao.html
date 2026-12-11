@@ -1,0 +1,23 @@
+<!-- Web Channel Emarsys · banner da categoria padrão ((qualquer outra categoria))
+     Campanha Embedded · Zona (seletor): #fla-emarsys-alvo
+     A loja troca <span data-fla="nome"> pelo primeiro nome e mostra só o bloco do público (data-fla-publico). -->
+<style>
+.fla-wc{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:24px 28px;background:linear-gradient(110deg,#000 0%,#1a0000 55%,#c4161c 100%);color:#fff;font-family:inherit;border-radius:8px}
+.fla-wc__txt{flex:1 1 320px;display:flex;flex-direction:column;gap:6px}
+.fla-wc__tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f2c94c}
+.fla-wc__h{margin:0;font-size:28px;line-height:1.1;font-weight:800;text-transform:uppercase}
+.fla-wc__p{margin:0;font-size:15px;color:#e4e4e7}
+.fla-wc__cta{display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;color:#c4161c !important;font-weight:800;text-decoration:none;white-space:nowrap}
+.fla-wc__cta--ouro{background:#f2c94c;color:#000 !important}
+@media(max-width:767px){.fla-wc{padding:18px}.fla-wc__h{font-size:22px}}
+</style>
+<div class="fla-wc">
+  <div class="fla-wc__txt">
+    <span class="fla-wc__tag">Loja oficial</span>
+    <h2 class="fla-wc__h"><span data-fla="nome">Torcedor</span>, tudo do mengão</h2>
+    <p class="fla-wc__p" data-fla-publico="socio">Sócio <span data-fla="plano">Nação</span>: seu desconto já está aplicado em <span data-fla="categoria">toda a loja</span>.</p>
+    <p class="fla-wc__p" data-fla-publico="nao-socio">Produtos oficiais com entrega para todo o Brasil. Sócio Nação paga menos: até 10% de desconto na loja.</p>
+  </div>
+  <a class="fla-wc__cta fla-wc__cta--ouro" data-fla-publico="socio" href="/electronics-spa/pt/BRL/my-account/socio-torcedor">Ver meus benefícios</a>
+  <a class="fla-wc__cta" data-fla-publico="nao-socio" href="/electronics-spa/pt/BRL/socio-torcedor">Seja Sócio</a>
+</div>

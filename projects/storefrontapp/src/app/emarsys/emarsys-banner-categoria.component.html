@@ -1,0 +1,43 @@
+<section
+  *ngIf="contexto$ | async as ctx"
+  class="fla-emarsys-categoria"
+  [attr.data-categoria]="ctx.categoria"
+  [attr.data-publico]="ctx.publico"
+  [attr.data-plano]="ctx.plano || null"
+  [attr.data-logado]="ctx.logado ? 'sim' : 'nao'"
+>
+  <!-- a loja põe aqui a zona #fla-emarsys-alvo, que a campanha Embedded do Emarsys troca pelo banner -->
+  <div
+    #banner
+    id="fla-emarsys-banner"
+    class="fla-emarsys-banner fla-emarsys-banner--vazio"
+  ></div>
+
+  <ng-container *ngIf="recomendacoes$ | async as recos">
+    <div *ngIf="recos.length" class="fla-emarsys-recos">
+      <h2 class="fla-emarsys-recos__titulo">
+        {{
+          (ctx.nome ? 'emr.recos.nome' : 'emr.recos')
+            | flaT: { nome: ctx.nome, categoria: ctx.categoriaNome }
+        }}
+      </h2>
+      <ul class="fla-emarsys-recos__lista">
+        <li *ngFor="let p of recos" class="fla-emarsys-recos__item">
+          <a [href]="p.link" class="fla-emarsys-recos__link">
+            <span class="fla-emarsys-recos__foto">
+              <img *ngIf="p.image" [src]="p.image" [alt]="p.title" loading="lazy" />
+            </span>
+            <span class="fla-emarsys-recos__nome">{{ p.title }}</span>
+            <span *ngIf="preco(p.price) as valor" class="fla-emarsys-recos__preco">{{
+              valor
+            }}</span>
+          </a>
+        </li>
+      </ul>
+      <p class="fla-emarsys-recos__fonte">{{ 'emr.recos.fonte' | flaT }}</p>
+    </div>
+  </ng-container>
+</section>
+
+<!-- o Predict exige este elemento no recommend; os cards são desenhados acima -->
+<div [id]="recoId" hidden></div>

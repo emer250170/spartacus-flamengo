@@ -1070,6 +1070,32 @@ Com o idioma em English, todas as telas próprias do Flamengo aparecem em inglê
 - **Desligar**: tirar a tag do `index.html`, porque sem `ScarabQueue` nada é enviado, ou tirar o `EmarsysModule` do `AppModule`.
 - Teste de compra só com torcedor de teste (`torcedorN@example.com`).
 
+## Banner personalizado do Emarsys nas categorias (10/12)
+
+Acima da grade de produtos de toda página de categoria, o `EmarsysBannerCategoriaComponent`
+(`src/app/emarsys/`, outlet `CMSProductListComponent`, antes) abre espaço para o Emarsys:
+
+- **`#fla-emarsys-banner`**: fica vazio e escondido até a campanha de **Web Channel** do Emarsys
+  inserir o HTML nele (campanha **Embedded**, zona `#fla-emarsys-alvo`: o Emarsys troca a zona pelo banner, e a loja recria a zona vazia a cada troca de categoria). A loja não
+  desenha banner próprio.
+- **Contexto da loja** para o conteúdo da campanha, no `<section class="fla-emarsys-categoria">`
+  e em `window.FlaEmarsys` (evento `fla-emarsys-contexto` a cada mudança):
+
+  | Atributo | Valor |
+  |---|---|
+  | `data-categoria` | código da categoria (a campanha também pode segmentar pela URL `/c/<código>`) |
+  | `data-publico` | `socio` (plano ativo, sem suspensão) ou `nao-socio` |
+  | `data-plano` | nome do plano do sócio |
+  | `data-logado` | `sim` / `nao` |
+
+- **No HTML da campanha** (sem script):
+  - `data-fla-publico="socio"` ou `"nao-socio"`: o bloco só aparece para esse público;
+  - `<span data-fla="nome">Torcedor</span>`: a loja troca pelo primeiro nome de quem está logado
+    (o texto do elemento fica para quem não está); também `data-fla="categoria"` e `data-fla="plano"`.
+- **Recomendados para você**: na categoria, o rastreamento manda `recommend` (lógica `CATEGORY`,
+  até 8 produtos) junto com o `category` e o `go`; a loja desenha os cards com a resposta
+  (`success`), no visual da loja. Sem resposta do Predict, a faixa não aparece.
+
 ## Catálogo de produtos para o Emarsys (06/11)
 
 O Emarsys baixa o catálogo de um endereço fixo (de hora em hora, por padrão). Uma mídia do Commerce não serve para
