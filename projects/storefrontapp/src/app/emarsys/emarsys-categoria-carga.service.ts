@@ -32,9 +32,9 @@ export class EmarsysCategoriaCargaService implements OnDestroy {
     ) {
       return;
     }
-    const alvo = (ev.target as Element | null)?.closest?.('a[href]') as
-      | HTMLAnchorElement
-      | null;
+    const alvo = (ev.target as Element | null)?.closest?.(
+      'a[href]'
+    ) as HTMLAnchorElement | null;
     if (!alvo || (alvo.target && alvo.target !== '_self')) {
       return;
     }

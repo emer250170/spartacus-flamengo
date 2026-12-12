@@ -181,8 +181,8 @@ export class EmarsysBannerCategoriaComponent
       map((meta) => {
         const trilha = meta?.breadcrumbs ?? [];
         return trilha.length > 1
-          ? trilha[trilha.length - 1].label ?? ''
-          : meta?.heading ?? meta?.title ?? '';
+          ? (trilha[trilha.length - 1].label ?? '')
+          : (meta?.heading ?? meta?.title ?? '');
       }),
       startWith(''),
       distinctUntilChanged()
@@ -196,7 +196,8 @@ export class EmarsysBannerCategoriaComponent
           ? this.userAccount.get().pipe(
               map((u) => ({
                 logado: true,
-                nome: (u?.firstName || u?.name || '').trim().split(/\s+/)[0] ?? '',
+                nome:
+                  (u?.firstName || u?.name || '').trim().split(/\s+/)[0] ?? '',
               }))
             )
           : of({ logado: false, nome: '' })
@@ -272,7 +273,8 @@ export class EmarsysBannerCategoriaComponent
       if (!el.hasAttribute('data-fla-padrao')) {
         el.setAttribute('data-fla-padrao', el.textContent ?? '');
       }
-      el.textContent = valores[campo] || el.getAttribute('data-fla-padrao') || '';
+      el.textContent =
+        valores[campo] || el.getAttribute('data-fla-padrao') || '';
     });
     const vazio =
       !(alvo.textContent ?? '').trim() &&

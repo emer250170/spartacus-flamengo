@@ -57,6 +57,14 @@ const CHAVE_COMPRAS = 'fla-emarsys-compras';
 const RECO_LIMITE = 8;
 /** Espera pelo elemento do recommend (o banner da categoria o desenha) */
 const RECO_ESPERA_MS = 2000;
+/**
+ * Espera pelo carrinho e pelo e-mail na troca de página. O banner e o carrossel só
+ * chegam depois do `go`: se o carrinho demorar, a página segue sem ele e o carrinho
+ * vai depois, pelo rastreamento de mudanças do carrinho.
+ */
+const PAGINA_ESPERA_MS = 1200;
+/** Caminhos das categorias guardados na aba (cada troca de categoria recarrega a página) */
+const CHAVE_CAMINHOS = 'fla-emarsys-caminhos';
 /** localStorage['fla-emarsys-debug'] = '1' mostra no console cada comando enviado */
 const CHAVE_DEBUG = 'fla-emarsys-debug';
 
@@ -112,6 +120,8 @@ export class EmarsysTrackingService implements OnDestroy {
       return;
     }
     this.iniciado = true;
+    // já pede os caminhos das categorias, em paralelo com o resto da página
+    this.carregarCaminhos();
 
     // uma visualização por navegação concluída
     this.subscription.add(
@@ -158,8 +168,25 @@ export class EmarsysTrackingService implements OnDestroy {
       const params = s.state.params ?? {};
       const query = s.state.queryParams ?? {};
       this.categoriaService.limpar();
+      const categoriaCode =
+        route === 'category' ? String(params['categoryCode'] ?? '') : '';
+      if (categoriaCode) {
+        // recomendações da última visita a esta categoria, até as novas chegarem
+        this.categoriaService.mostrarGuardadas(categoriaCode);
+      }
 
-      const email = await this.emailDoTorcedor();
+      // tudo em paralelo: nada espera o que não precisa
+      const caminhoP = categoriaCode
+        ? this.caminhoDaCategoria(categoriaCode)
+        : Promise.resolve(undefined);
+      const recoP = categoriaCode
+        ? this.esperarElemento(EMARSYS_RECO_CONTAINER)
+        : Promise.resolve(false);
+      const carrinhoP =
+        route === 'orderConfirmation'
+          ? Promise.resolve(null)
+          : this.comandosDoCarrinho(PAGINA_ESPERA_MS);
+      const email = await this.emailDoTorcedor(PAGINA_ESPERA_MS);
       if (email) {
         comandos.push(['setEmail', email]);
       }
@@ -184,7 +211,10 @@ export class EmarsysTrackingService implements OnDestroy {
         }
       }
 
-      comandos.push(...(await this.comandosDoCarrinho()).slice(0, -1));
+      const carrinho = await carrinhoP;
+      if (carrinho) {
+        comandos.push(...carrinho.slice(0, -1));
+      }
 
       const jogo = query['jogo'];
       const produto =
@@ -196,13 +226,11 @@ export class EmarsysTrackingService implements OnDestroy {
       if (produto) {
         comandos.push(['view', await this.base(produto)]);
       } else if (route === 'category') {
-        const categoria =
-          (await this.caminhoDaCategoria(params['categoryCode'])) ??
-          (await this.nomeDaCategoria());
+        const categoria = (await caminhoP) ?? (await this.nomeDaCategoria());
         if (categoria) {
           comandos.push(['category', categoria]);
-          if (await this.esperarElemento(EMARSYS_RECO_CONTAINER)) {
-            const codigo = String(params['categoryCode'] ?? '');
+          if (await recoP) {
+            const codigo = categoriaCode;
             comandos.push([
               'recommend',
               {
@@ -229,14 +257,26 @@ export class EmarsysTrackingService implements OnDestroy {
   }
 
   /** `cart` + `go` com o carrinho atual */
-  protected async comandosDoCarrinho(): Promise<ScarabCommand[]> {
-    const entries = await this.comEspera(
-      this.cart.isStable().pipe(
-        filter(Boolean),
-        switchMap(() => this.cart.getEntries())
-      ),
-      [] as OrderEntry[]
+  protected async comandosDoCarrinho(): Promise<ScarabCommand[]>;
+  /** Com espera curta: null se o carrinho não ficar pronto a tempo (vai depois) */
+  protected async comandosDoCarrinho(
+    espera: number
+  ): Promise<ScarabCommand[] | null>;
+  protected async comandosDoCarrinho(
+    espera?: number
+  ): Promise<ScarabCommand[] | null> {
+    const fonte = this.cart.isStable().pipe(
+      filter(Boolean),
+      switchMap(() => this.cart.getEntries())
     );
+    const entries =
+      espera === undefined
+        ? await this.comEspera(fonte, [] as OrderEntry[])
+        : await this.comEspera(fonte, null as OrderEntry[] | null, espera);
+    if (!entries) {
+      this.debug('carrinho ainda carregando: vai depois da página');
+      return null;
+    }
     this.ultimoCarrinho = this.assinatura(entries);
     return [['cart', await this.itens(entries)], ['go']];
   }
@@ -244,12 +284,13 @@ export class EmarsysTrackingService implements OnDestroy {
   /** Linhas no formato do Emarsys, somadas por produto base */
   protected async itens(entries: OrderEntry[]): Promise<EmarsysItem[]> {
     const porBase = new Map<string, EmarsysItem>();
-    for (const e of entries) {
-      const code = e.product?.code;
-      if (!code) {
-        continue;
-      }
-      const item = await this.base(code);
+    const validas = entries.filter((e) => !!e.product?.code);
+    // produtos base de todas as linhas em paralelo (antes era uma linha por vez)
+    const bases = await Promise.all(
+      validas.map((e) => this.base(e.product?.code as string))
+    );
+    validas.forEach((e, i) => {
+      const item = bases[i];
       const quantity = e.quantity ?? 1;
       const price = e.totalPrice?.value ?? (e.basePrice?.value ?? 0) * quantity;
       const atual = porBase.get(item);
@@ -259,7 +300,7 @@ export class EmarsysTrackingService implements OnDestroy {
       } else {
         porBase.set(item, { item, price: this.arredondar(price), quantity });
       }
-    }
+    });
     return [...porBase.values()];
   }
 
@@ -295,7 +336,7 @@ export class EmarsysTrackingService implements OnDestroy {
     return cached;
   }
 
-  protected emailDoTorcedor(): Promise<string | undefined> {
+  protected emailDoTorcedor(espera = ESPERA_MS): Promise<string | undefined> {
     return this.comEspera(
       this.auth.isUserLoggedIn().pipe(
         take(1),
@@ -308,7 +349,8 @@ export class EmarsysTrackingService implements OnDestroy {
             : of(undefined)
         )
       ),
-      undefined
+      undefined,
+      espera
     );
   }
 
@@ -327,20 +369,50 @@ export class EmarsysTrackingService implements OnDestroy {
     if (!code) {
       return Promise.resolve(undefined);
     }
-    if (!this.caminhos$) {
-      this.caminhos$ = this.http
-        .get<
-          Record<string, string>
-        >(`${this.occEndpoints.getBaseUrl()}/emarsys/categorias`)
-        .pipe(
-          catchError(() => of({} as Record<string, string>)),
-          shareReplay(1)
-        );
-    }
     return this.comEspera(
-      this.caminhos$.pipe(map((mapa) => mapa?.[code] || undefined)),
+      this.carregarCaminhos().pipe(map((mapa) => mapa?.[code] || undefined)),
       undefined
     );
+  }
+
+  /** Caminhos das categorias: da aba (sessionStorage) ou do OCC, uma vez por sessão */
+  protected carregarCaminhos(): Observable<Record<string, string>> {
+    if (!this.caminhos$) {
+      let guardados: Record<string, string> | null = null;
+      try {
+        guardados = JSON.parse(
+          this.winRef.sessionStorage?.getItem(CHAVE_CAMINHOS) ?? 'null'
+        );
+      } catch {
+        guardados = null;
+      }
+      this.caminhos$ =
+        guardados && Object.keys(guardados).length
+          ? of(guardados)
+          : this.http
+              .get<
+                Record<string, string>
+              >(`${this.occEndpoints.getBaseUrl()}/emarsys/categorias`)
+              .pipe(
+                map((mapa) => {
+                  try {
+                    if (mapa && Object.keys(mapa).length) {
+                      this.winRef.sessionStorage?.setItem(
+                        CHAVE_CAMINHOS,
+                        JSON.stringify(mapa)
+                      );
+                    }
+                  } catch {
+                    // armazenamento cheio ou bloqueado: segue sem guardar
+                  }
+                  return mapa;
+                }),
+                catchError(() => of({} as Record<string, string>)),
+                shareReplay(1)
+              );
+      this.caminhos$.pipe(take(1)).subscribe();
+    }
+    return this.caminhos$;
   }
 
   /** Nome da categoria como aparece na tela (último item do breadcrumb), se não houver o caminho */
@@ -381,9 +453,13 @@ export class EmarsysTrackingService implements OnDestroy {
   }
 
   /** Primeiro valor da fonte; se demorar, o valor padrão */
-  protected comEspera<T>(fonte: Observable<T>, padrao: T): Promise<T> {
+  protected comEspera<T>(
+    fonte: Observable<T>,
+    padrao: T,
+    espera = ESPERA_MS
+  ): Promise<T> {
     return firstValueFrom(
-      race(fonte.pipe(take(1)), timer(ESPERA_MS).pipe(map(() => padrao))).pipe(
+      race(fonte.pipe(take(1)), timer(espera).pipe(map(() => padrao))).pipe(
         catchError(() => of(padrao))
       )
     );
