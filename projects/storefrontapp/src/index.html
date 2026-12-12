@@ -79,6 +79,15 @@
     <title>Spartacus Storefront</title>
     <base href="/" />
 
+    <!-- Emarsys: abre as conexões cedo (script, campanhas do Web Channel, Predict e imagens) -->
+    <link rel="preconnect" href="https://cdn.scarabresearch.com" />
+    <link rel="preconnect" href="https://static.scarabresearch.com" />
+    <link rel="preconnect" href="https://recommender.scarabresearch.com" />
+    <link rel="preconnect" href="https://webchannel-content.eservice.emarsys.net" />
+    <link rel="dns-prefetch" href="https://recommender-eu.scarabresearch.com" />
+    <link rel="preconnect" href="https://api-flamengo.democc.online" />
+    <link rel="preconnect" href="https://api-flamengo.democc.online" crossorigin />
+
     <!-- Emarsys Web Extend (os comandos de cada página saem do EmarsysTrackingService) -->
     <script type="text/javascript">
       var ScarabQueue = ScarabQueue || [];
