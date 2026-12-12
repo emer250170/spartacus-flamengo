@@ -120,8 +120,6 @@ export class EmarsysTrackingService implements OnDestroy {
       return;
     }
     this.iniciado = true;
-    // já pede os caminhos das categorias, em paralelo com o resto da página
-    this.carregarCaminhos();
 
     // uma visualização por navegação concluída
     this.subscription.add(
