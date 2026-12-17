@@ -450,7 +450,7 @@ public class SocioMemberHtml
 		{
 			return "#107e3e";
 		}
-		if ("RESGATE_CANCELADO".equals(type))
+		if ("RESGATE_CANCELADO".equals(type) || "VOUCHER_EXPIRADO".equals(type))
 		{
 			return "#b45309";
 		}

@@ -29,8 +29,7 @@ import org.slf4j.LoggerFactory;
  * <li>"Utilizado em" preenchido: entra o evento "Voucher utilizado".</li>
  * </ul>
  * Quem fez fica em cancelledBy/usedBy (o usuário logado, se não veio preenchido).
- */
-/*
+ * <p>
  * Expiração (17/12): "Expirado em" preenchido grava "Voucher expirado"; voucher expirado não é
  * utilizado nem cancelado.
  */
