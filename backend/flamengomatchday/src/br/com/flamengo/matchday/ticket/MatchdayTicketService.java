@@ -99,6 +99,13 @@ public interface MatchdayTicketService
 
 	MatchdayTicketModel markUsed(String code, String author);
 
+	/**
+	 * Expiração (17/12): marca como Expirado os ingressos válidos ou aguardando pagamento cujo jogo
+	 * começou há mais de {@code flamengo.matchday.ingressos.expiracao.horas} horas (padrão 3), com o
+	 * evento "Expiração" no histórico. Devolve quantos expirou.
+	 */
+	int expireOverdue();
+
 	MatchdayTicketModel addNote(String code, String note, String author);
 
 	/**

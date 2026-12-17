@@ -10,7 +10,9 @@ export type TicketStatus =
   | 'VALIDO'
   | 'AGUARDANDO_PAGAMENTO'
   | 'UTILIZADO'
-  | 'CANCELADO';
+  | 'CANCELADO'
+  /** não utilizado até 3 h depois do início do jogo (17/12) */
+  | 'EXPIRADO';
 
 export interface TicketGame {
   code: string;
@@ -48,6 +50,9 @@ export interface MyTicket {
   cancelledAt?: Date;
   refundAmount?: number;
   usedAt?: Date;
+  /** Até quando vale (início do jogo + 3 h) */
+  expiresAt?: Date;
+  expiredAt?: Date;
   game?: TicketGame;
   history: TicketEvent[];
 }
@@ -64,11 +69,19 @@ interface OccTickets {
   now?: string;
   tickets?: (Omit<
     MyTicket,
-    'soldAt' | 'cancelledAt' | 'usedAt' | 'game' | 'history'
+    | 'soldAt'
+    | 'cancelledAt'
+    | 'usedAt'
+    | 'expiresAt'
+    | 'expiredAt'
+    | 'game'
+    | 'history'
   > & {
     soldAt?: string;
     cancelledAt?: string;
     usedAt?: string;
+    expiresAt?: string;
+    expiredAt?: string;
     game?: Omit<TicketGame, 'kickoff'> & { kickoff?: string };
     history?: (Omit<TicketEvent, 'date'> & { date?: string })[];
   })[];
@@ -112,6 +125,8 @@ export class FlaTicketsService {
         soldAt: date(t.soldAt),
         cancelledAt: date(t.cancelledAt),
         usedAt: date(t.usedAt),
+        expiresAt: date(t.expiresAt),
+        expiredAt: date(t.expiredAt),
         game: t.game
           ? {
               ...t.game,

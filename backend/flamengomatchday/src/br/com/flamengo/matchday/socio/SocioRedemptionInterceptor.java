@@ -4,6 +4,7 @@ import br.com.flamengo.matchday.enums.SocioEventType;
 import br.com.flamengo.matchday.model.SocioEventModel;
 import br.com.flamengo.matchday.model.SocioExperienceModel;
 import br.com.flamengo.matchday.model.SocioRedemptionModel;
+import br.com.flamengo.matchday.util.FlaExpiracao;
 import de.hybris.platform.ordersplitting.model.StockLevelModel;
 import de.hybris.platform.servicelayer.interceptor.InterceptorContext;
 import de.hybris.platform.servicelayer.interceptor.InterceptorException;
@@ -29,6 +30,10 @@ import org.slf4j.LoggerFactory;
  * </ul>
  * Quem fez fica em cancelledBy/usedBy (o usuário logado, se não veio preenchido).
  */
+/*
+ * Expiração (17/12): "Expirado em" preenchido grava "Voucher expirado"; voucher expirado não é
+ * utilizado nem cancelado.
+ */
 public class SocioRedemptionInterceptor implements PrepareInterceptor<SocioRedemptionModel>
 {
 	private static final Logger LOG = LoggerFactory.getLogger(SocioRedemptionInterceptor.class);
@@ -52,6 +57,10 @@ public class SocioRedemptionInterceptor implements PrepareInterceptor<SocioRedem
 			{
 				throw new InterceptorException("Este voucher já foi utilizado e não pode ser cancelado.");
 			}
+			if (cancelled && expiredBefore(r))
+			{
+				throw new InterceptorException(FlaExpiracao.expiredMessage(r) + " e não pode mais ser cancelado.");
+			}
 			if (cancelled && StringUtils.isBlank(r.getCancelledBy()))
 			{
 				r.setCancelledBy(currentUid());
@@ -66,6 +75,10 @@ public class SocioRedemptionInterceptor implements PrepareInterceptor<SocioRedem
 			{
 				throw new InterceptorException("Este voucher está cancelado e não pode ser utilizado.");
 			}
+			if (expiredBefore(r))
+			{
+				throw new InterceptorException(FlaExpiracao.expiredMessage(r) + " e não pode mais ser utilizado.");
+			}
 			if (StringUtils.isBlank(r.getUsedBy()))
 			{
 				r.setUsedBy(currentUid());
@@ -73,6 +86,23 @@ public class SocioRedemptionInterceptor implements PrepareInterceptor<SocioRedem
 			event(r, SocioEventType.VOUCHER_UTILIZADO, experienceName(r) + ": voucher " + r.getVoucher() + " utilizado"
 					+ (StringUtils.isBlank(r.getUsedBy()) ? "" : " (validado por " + r.getUsedBy() + ")"), ctx);
 		}
+		if (ctx.isModified(r, SocioRedemptionModel.EXPIREDAT) && r.getExpiredAt() != null)
+		{
+			event(r, SocioEventType.VOUCHER_EXPIRADO, experienceName(r) + ": voucher " + r.getVoucher() + " expirou sem uso"
+					+ (r.getExperience() == null || r.getExperience().getValidUntil() == null ? ""
+							: " (válido até " + FlaExpiracao.day(FlaExpiracao.experienceDeadline(r.getExperience())) + ")"),
+					ctx);
+		}
+	}
+
+	/**
+	 * O voucher já estava expirado antes desta alteração: "Expirado em" gravado ou a data de uso da
+	 * experiência passou (com a regra ligada).
+	 */
+	protected boolean expiredBefore(final SocioRedemptionModel r)
+	{
+		final Date now = new Date();
+		return r.getExpiredAt() != null || FlaExpiracao.isExpired(r.getExperience(), now);
 	}
 
 	protected void adjustStock(final SocioExperienceModel experience, final int delta, final InterceptorContext ctx)

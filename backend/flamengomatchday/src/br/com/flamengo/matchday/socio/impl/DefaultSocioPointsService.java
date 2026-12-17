@@ -7,6 +7,7 @@ import br.com.flamengo.matchday.model.SocioPlanModel;
 import br.com.flamengo.matchday.model.SocioRedemptionModel;
 import br.com.flamengo.matchday.service.SeatHoldService;
 import br.com.flamengo.matchday.ticket.MatchdayTicketService;
+import br.com.flamengo.matchday.util.FlaExpiracao;
 import br.com.flamengo.matchday.socio.SocioExperienceService;
 import br.com.flamengo.matchday.socio.SocioPaymentService;
 import br.com.flamengo.matchday.socio.SocioPayments;
@@ -97,6 +98,7 @@ public class DefaultSocioPointsService implements SocioPointsService
 
 	protected SocioPoints build(final CustomerModel customer, final Locale locale)
 	{
+		final Date now = new Date();
 		final SocioPoints p = new SocioPoints();
 		p.enabled = isEnabled();
 		p.perTicket = perTicket();
@@ -133,6 +135,9 @@ public class DefaultSocioPointsService implements SocioPointsService
 			x.orderCode = r.getOrderCode();
 			x.amount = r.getAmount();
 			x.usedAt = r.getUsedAt();
+			x.validUntil = FlaExpiracao.experienceDeadline(r.getExperience());
+			x.expired = FlaExpiracao.isExpired(r, now);
+			x.expiredAt = r.getExpiredAt() != null ? r.getExpiredAt() : x.expired ? x.validUntil : null;
 			if (x.cancelledAt == null)
 			{
 				p.redeemed += x.points;
@@ -145,6 +150,10 @@ public class DefaultSocioPointsService implements SocioPointsService
 
 		for (final SocioExperienceModel e : experiences())
 		{
+			if (FlaExpiracao.isExpired(e, now))
+			{
+				continue; // a data de uso passou: sai da vitrine (17/12)
+			}
 			final SocioPoints.Experience x = new SocioPoints.Experience();
 			x.code = e.getCode();
 			x.name = name(e, locale);
@@ -160,6 +169,7 @@ public class DefaultSocioPointsService implements SocioPointsService
 			x.redeemable = x.reason == null;
 			sale(e, x);
 			x.imageUrl = e.getImage() == null ? null : e.getImage().getURL();
+			x.validUntil = FlaExpiracao.experienceDeadline(e);
 			p.experiences.add(x);
 		}
 		return p;

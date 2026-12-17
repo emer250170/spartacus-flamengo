@@ -8,6 +8,7 @@ import br.com.flamengo.matchday.model.MatchdayTicketModel;
 import br.com.flamengo.matchday.model.SocioGuestModel;
 import br.com.flamengo.matchday.report.MatchdayReportService;
 import br.com.flamengo.matchday.ticket.MatchdayTicketService;
+import br.com.flamengo.matchday.util.FlaExpiracao;
 import de.hybris.platform.core.model.product.ProductModel;
 import de.hybris.platform.core.model.user.CustomerModel;
 import de.hybris.platform.servicelayer.user.UserService;
@@ -277,7 +278,7 @@ public class MatchdayTicketsController extends ExperienceWidgetSupport
 		ticketDetail.setContent(detail(t));
 		historyHtml.setContent(history(t));
 		noteActions.setVisible(true);
-		final boolean open = enabled && t.getStatus() == MatchdayTicketStatus.VALIDO;
+		final boolean open = enabled && t.getStatus() == MatchdayTicketStatus.VALIDO && !FlaExpiracao.isExpired(t, new Date());
 		ticketActions.setVisible(open);
 		if (!open)
 		{
@@ -324,6 +325,16 @@ public class MatchdayTicketsController extends ExperienceWidgetSupport
 		if (t.getUsedAt() != null)
 		{
 			row(h, label("detail.used"), date(t.getUsedAt(), true));
+		}
+		if (FlaExpiracao.isExpired(t, new Date()))
+		{
+			row(h, label("detail.expired"), label("detail.expiredValue",
+					date(t.getExpiredAt() != null ? t.getExpiredAt() : FlaExpiracao.ticketDeadline(t), true),
+					String.valueOf(FlaExpiracao.ticketHours())));
+		}
+		else if (FlaExpiracao.isOpen(t) && FlaExpiracao.ticketDeadline(t) != null && FlaExpiracao.isEnabled())
+		{
+			row(h, label("detail.expires"), date(FlaExpiracao.ticketDeadline(t), true));
 		}
 		h.append("</table>");
 		return h.toString();
@@ -441,7 +452,7 @@ public class MatchdayTicketsController extends ExperienceWidgetSupport
 			statusFilter.appendItem(label("filter.allStatus"), "");
 			for (final MatchdayTicketStatus s : new MatchdayTicketStatus[]
 			{ MatchdayTicketStatus.VALIDO, MatchdayTicketStatus.AGUARDANDO_PAGAMENTO, MatchdayTicketStatus.UTILIZADO,
-					MatchdayTicketStatus.CANCELADO })
+					MatchdayTicketStatus.CANCELADO, MatchdayTicketStatus.EXPIRADO })
 			{
 				statusFilter.appendItem(label("status." + s.getCode()), s.getCode());
 			}
@@ -507,6 +518,10 @@ public class MatchdayTicketsController extends ExperienceWidgetSupport
 
 	protected String state(final MatchdayTicketModel t)
 	{
+		if (FlaExpiracao.isExpired(t, new Date()))
+		{
+			return label("status." + MatchdayTicketStatus.EXPIRADO.getCode());
+		}
 		return t.getStatus() == null ? "-" : label("status." + t.getStatus().getCode());
 	}
 
@@ -519,6 +534,10 @@ public class MatchdayTicketsController extends ExperienceWidgetSupport
 
 	protected static String color(final MatchdayTicketModel t)
 	{
+		if (FlaExpiracao.isExpired(t, new Date()))
+		{
+			return "#8a5a00";
+		}
 		return t.getStatus() == MatchdayTicketStatus.CANCELADO ? "#bb0000"
 				: t.getStatus() == MatchdayTicketStatus.UTILIZADO ? "#556b82"
 						: t.getStatus() == MatchdayTicketStatus.AGUARDANDO_PAGAMENTO ? "#b35c00" : "#107e3e";

@@ -171,6 +171,12 @@
 		<property name="seatHoldService" ref="seatHoldService"/>
 	</bean>
 
+	<!-- Expiração de ingressos e vouchers não utilizados (CronJob flaExpiracaoCronJob, 17/12) -->
+	<bean id="flaExpiracaoJob" class="br.com.flamengo.matchday.job.FlaExpiracaoJob" parent="abstractJobPerformable">
+		<property name="matchdayTicketService" ref="matchdayTicketService"/>
+		<property name="socioExperienceService" ref="socioExperienceService"/>
+	</bean>
+
 	<!-- Planos de sócio-torcedor (Backoffice > Sócio-Torcedor > Planos) -->
 	<bean id="socioPlanService" class="br.com.flamengo.matchday.socio.impl.DefaultSocioPlanService">
 		<property name="flexibleSearchService" ref="flexibleSearchService"/>

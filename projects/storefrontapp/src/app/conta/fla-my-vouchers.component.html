@@ -1,7 +1,11 @@
 <!-- Meus vouchers (08/11): vouchers de experiência, comprados ou resgatados com pontos, com a situação -->
 <div class="fmv" *ngIf="view$ | async as v">
   <ng-container *ngIf="v.all.length; else vazio">
-    <div class="fmv-filtros" role="group" [attr.aria-label]="'vc.filter' | flaT">
+    <div
+      class="fmv-filtros"
+      role="group"
+      [attr.aria-label]="'vc.filter' | flaT"
+    >
       <button
         *ngFor="let f of v.filters"
         type="button"
@@ -25,7 +29,9 @@
         </span>
         <div class="fmv-info">
           <div class="fmv-topo">
-            <strong class="fmv-nome">{{ x.r.experienceName || x.r.experienceCode }}</strong>
+            <strong class="fmv-nome">{{
+              x.r.experienceName || x.r.experienceCode
+            }}</strong>
             <span class="fla-badge" [attr.data-tone]="x.tone">{{
               'vc.s.' + x.status | flaT
             }}</span>
@@ -51,8 +57,10 @@
                   ·
                   <a
                     [routerLink]="
-                      { cxRoute: 'orderDetails', params: { code: x.r.orderCode } }
-                        | cxUrl
+                      {
+                        cxRoute: 'orderDetails',
+                        params: { code: x.r.orderCode },
+                      } | cxUrl
                     "
                     >{{ 'vc.order' | flaT: { code: x.r.orderCode } }}</a
                   >
@@ -78,7 +86,18 @@
               <dt>{{ 'vc.cancelledAt' | flaT }}</dt>
               <dd>{{ day(x.r.cancelledAt) }}</dd>
             </div>
+            <div *ngIf="x.status === 'valid' && x.r.validUntil">
+              <dt>{{ 'vc.validUntil' | flaT }}</dt>
+              <dd>{{ day(x.r.validUntil) }}</dd>
+            </div>
+            <div *ngIf="x.status === 'expired'">
+              <dt>{{ 'vc.expiredAt' | flaT }}</dt>
+              <dd>{{ day(x.r.expiredAt ?? x.r.validUntil) }}</dd>
+            </div>
           </dl>
+          <p class="fmi-aviso" *ngIf="x.status === 'expired'">
+            {{ 'vc.expiredText' | flaT }}
+          </p>
         </div>
       </li>
     </ul>

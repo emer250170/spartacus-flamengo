@@ -152,6 +152,9 @@ public class SocioPointsController
 			x.put("orderCode", r.orderCode);
 			x.put("amount", r.amount);
 			x.put("usedAt", format(r.usedAt));
+			x.put("validUntil", format(r.validUntil));
+			x.put("expired", Boolean.valueOf(r.expired));
+			x.put("expiredAt", format(r.expiredAt));
 			redemptions.add(x);
 		}
 		m.put("redemptions", redemptions);
@@ -172,6 +175,7 @@ public class SocioPointsController
 			x.put("buyable", Boolean.valueOf(e.buyable));
 			x.put("reason", e.reason);
 			x.put("imageUrl", e.imageUrl);
+			x.put("validUntil", format(e.validUntil));
 			experiences.add(x);
 		}
 		m.put("experiences", experiences);

@@ -10,6 +10,8 @@ import br.com.flamengo.matchday.socio.SocioExperienceService;
 import br.com.flamengo.matchday.socio.SocioPlanService;
 import br.com.flamengo.matchday.socio.SocioPointsException;
 import br.com.flamengo.matchday.util.BackofficeRequestContext;
+import br.com.flamengo.matchday.util.FlaExpiracao;
+import de.hybris.platform.catalog.enums.ArticleApprovalStatus;
 import de.hybris.platform.catalog.CatalogVersionService;
 import de.hybris.platform.catalog.model.CatalogVersionModel;
 import de.hybris.platform.core.model.order.AbstractOrderEntryModel;
@@ -102,7 +104,9 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 	{
 		final boolean active = !Boolean.FALSE.equals(experience.getActive());
 		final boolean priced = experience.getPrice() != null && experience.getPrice().doubleValue() > 0;
-		final boolean onSale = isSaleEnabled() && active && priced;
+		// expiração (17/12): passou o "Válido até", a experiência sai da loja
+		final boolean expired = FlaExpiracao.isExpired(experience, new Date());
+		final boolean onSale = isSaleEnabled() && active && priced && !expired;
 		if (!onSale && experience.getProduct() == null)
 		{
 			return priced && !isSaleEnabled() ? "Venda na loja desligada (flamengo.socio.experiencias.venda.ativo). Só resgate com pontos."
@@ -144,7 +148,8 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 		reindex();
 		final String stock = remaining == null ? "sem limite de vagas" : number(remaining.intValue()) + " vagas";
 		return (onSale ? "Na loja: " + code + " por " + money(experience.getPrice().doubleValue()) + ", " + stock + "."
-				: "Fora da loja (" + (!isSaleEnabled() ? "venda desligada" : !active ? "experiência inativa" : "sem preço")
+				: "Fora da loja (" + (!isSaleEnabled() ? "venda desligada" : !active ? "experiência inativa"
+						: expired ? "válida até " + FlaExpiracao.day(experience.getValidUntil()) + ", já passou" : "sem preço")
 						+ "). Quem já comprou continua com o voucher.")
 				+ (image == null ? "" : " " + image);
 	}
@@ -335,6 +340,10 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 			throw new SocioPointsException("O voucher " + r.getVoucher() + " já foi utilizado em " + date(r.getUsedAt())
 					+ (StringUtils.isBlank(r.getUsedBy()) ? "" : " (" + r.getUsedBy() + ")") + ".");
 		}
+		if (FlaExpiracao.isExpired(r, new Date()))
+		{
+			throw new SocioPointsException(FlaExpiracao.expiredMessage(r) + " e não pode mais ser utilizado.");
+		}
 		r.setUsedAt(new Date());
 		r.setUsedBy(StringUtils.defaultIfBlank(author, currentUid()));
 		unrestricted(() -> {
@@ -356,6 +365,10 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 		{
 			throw new SocioPointsException("O voucher " + r.getVoucher() + " já foi utilizado e não pode ser cancelado.");
 		}
+		if (FlaExpiracao.isExpired(r, new Date()))
+		{
+			throw new SocioPointsException(FlaExpiracao.expiredMessage(r) + " e não pode mais ser cancelado.");
+		}
 		r.setCancelledAt(new Date());
 		r.setCancelledBy(StringUtils.defaultIfBlank(author, currentUid()));
 		r.setCancelReason(StringUtils.trimToNull(reason));
@@ -364,6 +377,62 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 			return null;
 		});
 		return r;
+	}
+
+	@Override
+	public int expireOverdue()
+	{
+		if (!FlaExpiracao.isEnabled())
+		{
+			return 0;
+		}
+		return unrestricted(() -> {
+			final Date now = new Date();
+			int expired = 0;
+			final List<SocioExperienceModel> dated = flexibleSearchService.<SocioExperienceModel> search(
+					new FlexibleSearchQuery("SELECT {pk} FROM {SocioExperience} WHERE {validUntil} IS NOT NULL")).getResult();
+			for (final SocioExperienceModel experience : dated)
+			{
+				if (!FlaExpiracao.isExpired(experience, now))
+				{
+					continue;
+				}
+				final FlexibleSearchQuery q = new FlexibleSearchQuery("SELECT {pk} FROM {SocioRedemption} WHERE {experience}=?e"
+						+ " AND {cancelledAt} IS NULL AND {usedAt} IS NULL AND {expiredAt} IS NULL");
+				q.addQueryParameter("e", experience);
+				for (final SocioRedemptionModel r : flexibleSearchService.<SocioRedemptionModel> search(q).getResult())
+				{
+					try
+					{
+						r.setExpiredAt(now);
+						modelService.save(r); // o interceptor grava "Voucher expirado" na linha do tempo
+						expired++;
+					}
+					catch (final RuntimeException e)
+					{
+						LOG.warn("Voucher {}: não expirou: {}", r.getVoucher(), e.getMessage());
+					}
+				}
+				final ProductModel product = experience.getProduct();
+				if (product != null && product.getApprovalStatus() == ArticleApprovalStatus.APPROVED)
+				{
+					try
+					{
+						experience.setStatusMessage(publish(experience)); // sai da loja
+						modelService.save(experience);
+					}
+					catch (final RuntimeException e)
+					{
+						LOG.warn("Experiência {}: não saiu da loja ao expirar: {}", experience.getCode(), e.getMessage());
+					}
+				}
+			}
+			if (expired > 0)
+			{
+				LOG.info("{} voucher(s) de experiência expirado(s)", Integer.valueOf(expired));
+			}
+			return Integer.valueOf(expired);
+		}).intValue();
 	}
 
 	protected SocioRedemptionModel existing(final String voucher)
@@ -518,6 +587,7 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 			final List<SocioRedemptionModel> all = flexibleSearchService.<SocioRedemptionModel> search(new FlexibleSearchQuery(
 					"SELECT {pk} FROM {SocioRedemption} ORDER BY {date} DESC, {creationtime} DESC")).getResult();
 			final String needle = StringUtils.trimToEmpty(text).toLowerCase(Locale.ROOT);
+			final Date now = new Date();
 			final List<SocioRedemptionModel> result = new ArrayList<>();
 			for (final SocioRedemptionModel r : all)
 			{
@@ -526,9 +596,11 @@ public class DefaultSocioExperienceService implements SocioExperienceService
 				{
 					continue;
 				}
-				if ("VALID".equals(status) && (r.getCancelledAt() != null || r.getUsedAt() != null)
+				final boolean expired = FlaExpiracao.isExpired(r, now);
+				if ("VALID".equals(status) && (r.getCancelledAt() != null || r.getUsedAt() != null || expired)
 						|| "USED".equals(status) && (r.getUsedAt() == null || r.getCancelledAt() != null)
-						|| "CANCELLED".equals(status) && r.getCancelledAt() == null)
+						|| "CANCELLED".equals(status) && r.getCancelledAt() == null
+						|| "EXPIRED".equals(status) && !expired)
 				{
 					continue;
 				}
