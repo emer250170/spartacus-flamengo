@@ -34,6 +34,8 @@
 			<value code="COMPRA_EXPERIENCIA"/>
 			<value code="VOUCHER_UTILIZADO"/>
 			<value code="RESGATE_CANCELADO"/>
+			<!-- Expiração (17/12): voucher não usado até o "Válido até" da experiência -->
+			<value code="VOUCHER_EXPIRADO"/>
 		</enumtype>
 		<enumtype code="SocioPaymentMethod" autocreate="true" generate="true" dynamic="false">
 			<description>Forma de pagamento do plano de sócio-torcedor no checkout (item 7)</description>
@@ -52,6 +54,8 @@
 			<value code="UTILIZADO"/>
 			<!-- pedido com plano em Pix/boleto: o ingresso vale quando o gestor confirma o pagamento (04/11) -->
 			<value code="AGUARDANDO_PAGAMENTO"/>
+			<!-- não utilizado até 3 h depois do início do jogo (flamengo.matchday.ingressos.expiracao.horas), 17/12 -->
+			<value code="EXPIRADO"/>
 		</enumtype>
 		<enumtype code="MatchdayTicketEventType" autocreate="true" generate="true" dynamic="false">
 			<description>Evento no histórico do ingresso</description>
@@ -61,6 +65,7 @@
 			<value code="CANCELAMENTO"/>
 			<value code="UTILIZACAO"/>
 			<value code="OBSERVACAO"/>
+			<value code="EXPIRACAO"/>
 		</enumtype>
 		<!-- Mengo Estúdio (07/11): situação da parte sob demanda do pedido -->
 		<enumtype code="MengoPedidoSituacao" autocreate="true" generate="true" dynamic="false">
@@ -1021,6 +1026,10 @@
 					<description>Imagem da experiência na vitrine (horizontal, ex.: 1200x675)</description>
 					<persistence type="property"/>
 				</attribute>
+				<attribute qualifier="validUntil" type="java.util.Date">
+					<description>Válido até: último dia de uso do voucher (vazio = não expira). Depois dele o voucher não usado fica Expirado e a experiência sai da vitrine</description>
+					<persistence type="property"/>
+				</attribute>
 			</attributes>
 			<indexes>
 				<index name="socioExperienceCode" unique="true">
@@ -1096,6 +1105,10 @@
 				</attribute>
 				<attribute qualifier="cancelReason" type="java.lang.String">
 					<description>Motivo do cancelamento</description>
+					<persistence type="property"/>
+				</attribute>
+				<attribute qualifier="expiredAt" type="java.util.Date">
+					<description>Expirado em: passou o "Válido até" da experiência sem uso; não vale mais</description>
 					<persistence type="property"/>
 				</attribute>
 			</attributes>
@@ -1199,6 +1212,10 @@
 				</attribute>
 				<attribute qualifier="usedAt" type="java.util.Date">
 					<description>Utilizado (entrada no estádio) em</description>
+					<persistence type="property"/>
+				</attribute>
+				<attribute qualifier="expiredAt" type="java.util.Date">
+					<description>Expirado em: não utilizado até 3 h depois do início do jogo; não vale mais</description>
 					<persistence type="property"/>
 				</attribute>
 			</attributes>

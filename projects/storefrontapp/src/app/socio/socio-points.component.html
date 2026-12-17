@@ -118,6 +118,9 @@
               ? ('sp.soldOut' | flaT)
               : ('sp.left' | flaT: { n: x.available })
         }}
+        <ng-container *ngIf="x.validUntil">
+          · {{ 'sp.validUntil' | flaT: { date: day(x.validUntil) } }}
+        </ng-container>
       </p>
 
       <div
@@ -227,7 +230,10 @@
                   ? ('sp.cancelled' | flaT: { date: day(r.cancelledAt) })
                   : r.usedAt
                     ? ('sp.used' | flaT: { date: day(r.usedAt) })
-                    : ('sp.valid' | flaT)
+                    : r.expired
+                      ? ('sp.expired'
+                        | flaT: { date: day(r.expiredAt ?? r.validUntil) })
+                      : ('sp.valid' | flaT)
               }}
             </td>
           </tr>

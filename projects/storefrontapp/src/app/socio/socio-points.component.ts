@@ -83,7 +83,10 @@ export class SocioPointsComponent implements OnInit, OnDestroy {
   /** Vouchers válidos primeiro (a lista já vem do mais novo para o mais antigo) */
   get redemptions() {
     const list = this.data?.redemptions ?? [];
-    return [...list.filter((r) => !r.cancelledAt), ...list.filter((r) => r.cancelledAt)];
+    return [
+      ...list.filter((r) => !r.cancelledAt),
+      ...list.filter((r) => r.cancelledAt),
+    ];
   }
 
   /** Alguma experiência da vitrine também está à venda */
@@ -132,7 +135,10 @@ export class SocioPointsComponent implements OnInit, OnDestroy {
     if (!x.points) {
       return 100;
     }
-    return Math.min(100, Math.round(((this.data?.balance ?? 0) / x.points) * 100));
+    return Math.min(
+      100,
+      Math.round(((this.data?.balance ?? 0) / x.points) * 100)
+    );
   }
 
   ask(x: SocioExperience): void {
@@ -184,11 +190,14 @@ export class SocioPointsComponent implements OnInit, OnDestroy {
     if (!date) {
       return '';
     }
-    return date.toLocaleDateString(this.i18n.lang === 'pt' ? 'pt-BR' : 'en-US', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      timeZone: 'America/Sao_Paulo',
-    });
+    return date.toLocaleDateString(
+      this.i18n.lang === 'pt' ? 'pt-BR' : 'en-US',
+      {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        timeZone: 'America/Sao_Paulo',
+      }
+    );
   }
 }

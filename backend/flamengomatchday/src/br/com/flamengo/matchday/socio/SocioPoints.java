@@ -68,6 +68,11 @@ public class SocioPoints
 		public Double amount;
 		/** Voucher validado na portaria ou no atendimento */
 		public Date usedAt;
+		/** Último dia de uso (fim do "Válido até" da experiência; null = não expira) */
+		public Date validUntil;
+		/** Expirado: passou o "Válido até" sem uso (17/12) */
+		public boolean expired;
+		public Date expiredAt;
 	}
 
 	public static class Experience
@@ -92,5 +97,7 @@ public class SocioPoints
 		public boolean buyable;
 		/** Imagem da vitrine (/medias/..., horizontal), ou null */
 		public String imageUrl;
+		/** Último dia de uso do voucher (null = não expira) */
+		public Date validUntil;
 	}
 }

@@ -82,6 +82,9 @@ export class FlaMyVouchersComponent {
           { key: 'valid', n: count('valid') },
           { key: 'used', n: count('used') },
         ];
+        if (count('expired')) {
+          filters.push({ key: 'expired', n: count('expired') });
+        }
         if (count('cancelled')) {
           filters.push({ key: 'cancelled', n: count('cancelled') });
         }

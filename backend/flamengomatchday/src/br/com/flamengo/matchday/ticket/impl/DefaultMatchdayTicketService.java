@@ -13,6 +13,7 @@ import br.com.flamengo.matchday.socio.SocioPayments;
 import br.com.flamengo.matchday.ticket.MatchdayTicketException;
 import br.com.flamengo.matchday.ticket.MatchdayTicketService;
 import br.com.flamengo.matchday.ticket.TicketHolderService;
+import br.com.flamengo.matchday.util.FlaExpiracao;
 import de.hybris.platform.core.enums.OrderStatus;
 import de.hybris.platform.core.model.order.AbstractOrderEntryModel;
 import de.hybris.platform.core.model.order.AbstractOrderModel;
@@ -330,6 +331,10 @@ public class DefaultMatchdayTicketService implements MatchdayTicketService
 		{
 			return "O ingresso já foi utilizado em " + date(ticket.getUsedAt()) + ".";
 		}
+		if (FlaExpiracao.isExpired(ticket, now))
+		{
+			return expiredMessage(ticket);
+		}
 		final Date kickoff = ticket.getGame() == null ? null : ticket.getGame().getKickoff();
 		if (kickoff != null && !now.before(kickoff))
 		{
@@ -623,7 +628,62 @@ public class DefaultMatchdayTicketService implements MatchdayTicketService
 		{
 			throw new MatchdayTicketException("O ingresso já foi utilizado em " + date(t.getUsedAt()) + ".");
 		}
+		if (FlaExpiracao.isExpired(t, new Date()))
+		{
+			throw new MatchdayTicketException(expiredMessage(t));
+		}
 		return t;
+	}
+
+	/** Texto para ingresso expirado (não utilizado até o prazo) */
+	protected String expiredMessage(final MatchdayTicketModel t)
+	{
+		final Date deadline = FlaExpiracao.ticketDeadline(t);
+		return "O ingresso " + t.getCode() + " expirou em "
+				+ FlaExpiracao.dateTime(t.getExpiredAt() != null ? t.getExpiredAt() : deadline)
+				+ " (não foi utilizado até " + FlaExpiracao.ticketHours()
+				+ " h depois do início do jogo) e não pode mais ser usado nem alterado.";
+	}
+
+	@Override
+	public int expireOverdue()
+	{
+		if (!FlaExpiracao.isEnabled())
+		{
+			return 0;
+		}
+		return unrestricted(() -> {
+			final Date now = new Date();
+			final FlexibleSearchQuery q = new FlexibleSearchQuery("SELECT {t.pk} FROM {MatchdayTicket AS t JOIN MatchdayGame AS g"
+					+ " ON {t.game}={g.pk}} WHERE {t.status} IN (?open) AND {g.kickoff} < ?limit ORDER BY {g.kickoff}, {t.code}");
+			q.addQueryParameter("open", List.of(MatchdayTicketStatus.VALIDO, MatchdayTicketStatus.AGUARDANDO_PAGAMENTO));
+			q.addQueryParameter("limit", new Date(now.getTime() - FlaExpiracao.ticketHours() * 3600_000L));
+			int expired = 0;
+			for (final MatchdayTicketModel t : flexibleSearchService.<MatchdayTicketModel> search(q).getResult())
+			{
+				try
+				{
+					final MatchdayTicketStatus before = t.getStatus();
+					t.setStatus(MatchdayTicketStatus.EXPIRADO);
+					t.setExpiredAt(now);
+					modelService.save(t);
+					event(t, MatchdayTicketEventType.EXPIRACAO, "sistema", before == null ? null : before.getCode(),
+							MatchdayTicketStatus.EXPIRADO.getCode(), null,
+							"Não utilizado até " + FlaExpiracao.ticketHours() + " h depois do início do jogo ("
+									+ FlaExpiracao.dateTime(FlaExpiracao.ticketDeadline(t)) + ")");
+					expired++;
+				}
+				catch (final RuntimeException e)
+				{
+					LOG.warn("Ingresso {}: não expirou: {}", t.getCode(), e.getMessage());
+				}
+			}
+			if (expired > 0)
+			{
+				LOG.info("{} ingresso(s) expirado(s)", Integer.valueOf(expired));
+			}
+			return Integer.valueOf(expired);
+		}).intValue();
 	}
 
 	// ------------------------------------------------------------ apoio

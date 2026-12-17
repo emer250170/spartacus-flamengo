@@ -70,6 +70,13 @@ public interface SocioExperienceService
 	 */
 	SocioRedemptionModel cancelVoucher(String voucher, String author, String reason);
 
+	/**
+	 * Expiração (17/12): vouchers sem uso nem cancelamento cujo "Válido até" da experiência passou
+	 * ganham "Expirado em" (o SocioRedemptionInterceptor grava "Voucher expirado" na linha do tempo), e
+	 * a experiência vencida sai da loja (produto EXP- fora de venda). Devolve quantos vouchers expirou.
+	 */
+	int expireOverdue();
+
 	// ------------------------------------------------------------ cockpit Gestão de experiências
 
 	/** Todas as experiências (também as inativas), na ordem da vitrine */

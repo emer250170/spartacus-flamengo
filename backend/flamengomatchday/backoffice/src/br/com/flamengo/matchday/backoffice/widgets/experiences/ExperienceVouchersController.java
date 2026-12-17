@@ -1,11 +1,13 @@
 package br.com.flamengo.matchday.backoffice.widgets.experiences;
 
+import br.com.flamengo.matchday.util.FlaExpiracao;
 import br.com.flamengo.matchday.model.SocioExperienceModel;
 import br.com.flamengo.matchday.model.SocioRedemptionModel;
 import br.com.flamengo.matchday.socio.SocioExperienceService;
 import de.hybris.platform.core.model.user.CustomerModel;
 import de.hybris.platform.servicelayer.user.UserService;
 
+import java.util.Date;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -183,7 +185,7 @@ public class ExperienceVouchersController extends ExperienceWidgetSupport
 		}
 		final CustomerModel c = r.getCustomer();
 		final String state = state(r);
-		final String color = r.getCancelledAt() != null ? "#bb0000" : r.getUsedAt() != null ? "#556b82" : "#107e3e";
+		final String color = color(r);
 		final StringBuilder h = new StringBuilder();
 		h.append("<div style=\"display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline\">")
 				.append("<div style=\"font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:700;color:#1d2d3e\">")
@@ -206,9 +208,20 @@ public class ExperienceVouchersController extends ExperienceWidgetSupport
 			row(h, label("detail.cancelled"), date(r.getCancelledAt(), true) + by(r.getCancelledBy())
 					+ (StringUtils.isBlank(r.getCancelReason()) ? "" : " · " + r.getCancelReason()));
 		}
+		final Date deadline = FlaExpiracao.experienceDeadline(r.getExperience());
+		final boolean expired = FlaExpiracao.isExpired(r, new Date());
+		if (expired)
+		{
+			row(h, label("detail.expired"), label("detail.expiredValue",
+					date(r.getExpiredAt() != null ? r.getExpiredAt() : deadline, true), deadline == null ? "-" : date(deadline, false)));
+		}
+		else if (deadline != null && r.getCancelledAt() == null && r.getUsedAt() == null)
+		{
+			row(h, label("detail.validUntil"), date(deadline, false));
+		}
 		h.append("</table>");
 		voucherDetail.setContent(h.toString());
-		final boolean open = r.getCancelledAt() == null && r.getUsedAt() == null;
+		final boolean open = r.getCancelledAt() == null && r.getUsedAt() == null && !expired;
 		voucherActions.setVisible(open);
 		useButton.setDisabled(!open);
 		cancelVoucherButton.setDisabled(!open);
@@ -248,6 +261,7 @@ public class ExperienceVouchersController extends ExperienceWidgetSupport
 			statusFilter.appendItem(label("status.VALID"), "VALID");
 			statusFilter.appendItem(label("status.USED"), "USED");
 			statusFilter.appendItem(label("status.CANCELLED"), "CANCELLED");
+			statusFilter.appendItem(label("status.EXPIRED"), "EXPIRED");
 			statusFilter.setSelectedIndex(0);
 		}
 		if (originFilter.getItems().isEmpty())
@@ -278,8 +292,7 @@ public class ExperienceVouchersController extends ExperienceWidgetSupport
 			item.appendChild(new Listcell(isPurchase(r) ? label("origin.PURCHASE") + " · " + money(r.getAmount())
 					: label("origin.POINTS") + " · " + number(r.getPoints() == null ? 0 : r.getPoints().intValue())));
 			final Listcell status = new Listcell(state(r));
-			status.setStyle("font-weight:600;color:"
-					+ (r.getCancelledAt() != null ? "#bb0000" : r.getUsedAt() != null ? "#556b82" : "#107e3e"));
+			status.setStyle("font-weight:600;color:" + color(r));
 			item.appendChild(status);
 			resultList.appendChild(item);
 			if (r.getVoucher().equals(current))
@@ -318,7 +331,14 @@ public class ExperienceVouchersController extends ExperienceWidgetSupport
 
 	protected String state(final SocioRedemptionModel r)
 	{
-		return label(r.getCancelledAt() != null ? "status.CANCELLED" : r.getUsedAt() != null ? "status.USED" : "status.VALID");
+		return label(r.getCancelledAt() != null ? "status.CANCELLED" : r.getUsedAt() != null ? "status.USED"
+				: FlaExpiracao.isExpired(r, new Date()) ? "status.EXPIRED" : "status.VALID");
+	}
+
+	protected static String color(final SocioRedemptionModel r)
+	{
+		return r.getCancelledAt() != null ? "#bb0000" : r.getUsedAt() != null ? "#556b82"
+				: FlaExpiracao.isExpired(r, new Date()) ? "#8a5a00" : "#107e3e";
 	}
 
 	protected String author()

@@ -69,7 +69,11 @@
         <li
           *ngFor="let t of g.tickets; trackBy: track"
           class="fmi-ingresso"
-          [class.is-off]="t.status === 'CANCELADO' || t.status === 'UTILIZADO'"
+          [class.is-off]="
+            t.status === 'CANCELADO' ||
+            t.status === 'UTILIZADO' ||
+            t.status === 'EXPIRADO'
+          "
           [class.is-cancelled]="t.status === 'CANCELADO'"
         >
           <div class="fmi-linha">
@@ -138,6 +142,10 @@
               <dt>{{ 'mi.usedAt' | flaT }}</dt>
               <dd>{{ day(t.usedAt) }}</dd>
             </div>
+            <div *ngIf="t.status === 'EXPIRADO'">
+              <dt>{{ 'mi.expiredAt' | flaT }}</dt>
+              <dd>{{ day(t.expiredAt ?? t.expiresAt) }}</dd>
+            </div>
             <div *ngIf="t.cancelledAt">
               <dt>{{ 'mi.cancelledAt' | flaT }}</dt>
               <dd>
@@ -151,6 +159,9 @@
 
           <p class="fmi-aviso" *ngIf="t.status === 'AGUARDANDO_PAGAMENTO'">
             {{ 'mi.pendingText' | flaT }}
+          </p>
+          <p class="fmi-aviso" *ngIf="t.status === 'EXPIRADO'">
+            {{ 'mi.expiredText' | flaT }}
           </p>
 
           <div class="fmi-acoes">

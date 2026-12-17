@@ -29,6 +29,11 @@ export interface SocioRedemption {
   amount?: number;
   /** Voucher já usado na portaria ou no atendimento */
   usedAt?: Date;
+  /** Último dia de uso (fim do "Válido até" da experiência; vazio = não expira) */
+  validUntil?: Date;
+  /** Passou o "Válido até" sem uso: não vale mais (17/12) */
+  expired: boolean;
+  expiredAt?: Date;
 }
 
 /** Experiência da vitrine */
@@ -51,6 +56,8 @@ export interface SocioExperience {
   buyable: boolean;
   /** Foto da experiência (endereço completo; 04/11) */
   imageUrl?: string;
+  /** Último dia de uso do voucher (vazio = não expira; 17/12) */
+  validUntil?: Date;
 }
 
 /** Pontos do sócio (GET /users/current/sociopoints) */
@@ -126,7 +133,10 @@ export class SocioPointsService {
   /** Resgata a experiência; a recusa do servidor vem na mensagem do erro */
   redeem(experience: string): Observable<SocioRedeemResult> {
     return this.http
-      .post<OccRedeem>(`${this.url}/redemptions`, { experience, origin: 'Loja' })
+      .post<OccRedeem>(`${this.url}/redemptions`, {
+        experience,
+        origin: 'Loja',
+      })
       .pipe(
         map((r) => ({
           voucher: r.voucher ?? '',
@@ -180,6 +190,9 @@ function toPoints(
       orderCode: x.orderCode || undefined,
       amount: x.amount ?? undefined,
       usedAt: date(x.usedAt),
+      validUntil: date(x.validUntil),
+      expired: !!x.expired,
+      expiredAt: date(x.expiredAt),
     })),
     experiences: (r.experiences ?? []).map((x) => ({
       code: x.code ?? '',
@@ -194,6 +207,7 @@ function toPoints(
       productCode: x.productCode || undefined,
       buyable: !!x.buyable && !!x.productCode,
       imageUrl: mediaUrl(x.imageUrl),
+      validUntil: date(x.validUntil),
     })),
   };
 }
@@ -231,6 +245,9 @@ interface OccSocioPoints {
     orderCode?: string;
     amount?: number | null;
     usedAt?: string;
+    validUntil?: string;
+    expired?: boolean;
+    expiredAt?: string;
   }[];
   experiences?: {
     code?: string;
@@ -245,6 +262,7 @@ interface OccSocioPoints {
     productCode?: string;
     imageUrl?: string;
     buyable?: boolean;
+    validUntil?: string;
   }[];
 }
 

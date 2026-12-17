@@ -1,5 +1,7 @@
 package br.com.flamengo.matchday.occ;
 
+import br.com.flamengo.matchday.util.FlaExpiracao;
+import br.com.flamengo.matchday.enums.MatchdayTicketStatus;
 import br.com.flamengo.matchday.model.MatchdayGameModel;
 import br.com.flamengo.matchday.model.MatchdayTicketEventModel;
 import br.com.flamengo.matchday.model.MatchdayTicketModel;
@@ -77,7 +79,10 @@ public class MatchdayTicketsController
 	{
 		final Map<String, Object> m = new LinkedHashMap<>();
 		m.put("code", t.getCode());
-		m.put("status", t.getStatus() == null ? null : t.getStatus().getCode());
+		// expirado mesmo antes da rotina passar (17/12): o torcedor nunca vê "válido" depois do prazo
+		m.put("status", FlaExpiracao.isExpired(t, new Date()) ? MatchdayTicketStatus.EXPIRADO.getCode()
+				: t.getStatus() == null ? null : t.getStatus().getCode());
+		m.put("expiresAt", format(FlaExpiracao.ticketDeadline(t)));
 		m.put("orderCode", t.getOrderCode());
 		m.put("sector", t.getSector());
 		m.put("seatLabel", t.getSeatLabel());
@@ -95,6 +100,8 @@ public class MatchdayTicketsController
 		m.put("cancelledAt", format(t.getCancelledAt()));
 		m.put("refundAmount", t.getRefundAmount());
 		m.put("usedAt", format(t.getUsedAt()));
+		m.put("expiredAt", format(t.getExpiredAt() != null ? t.getExpiredAt()
+				: FlaExpiracao.isExpired(t, new Date()) ? FlaExpiracao.ticketDeadline(t) : null));
 		m.put("game", game(t.getGame()));
 		final List<Map<String, Object>> history = new ArrayList<>();
 		for (final MatchdayTicketEventModel e : matchdayTicketService.history(t))

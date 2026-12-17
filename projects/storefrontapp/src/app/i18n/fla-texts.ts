@@ -504,8 +504,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     // reserva de poltrona vencida (08/11)
     'cp.holdExpired': 'Reserva vencida',
     'cp.holdExpiredTitle': 'A reserva da sua poltrona venceu',
-    'cp.holdExpiredMsg': 'Não é possível seguir para o pagamento com ela. Para continuar, retire a poltrona do carrinho e faça uma nova reserva.',
-    'cp.holdExpiredBlock': 'A reserva de uma poltrona venceu: retire a poltrona do carrinho e faça uma nova reserva para continuar.',
+    'cp.holdExpiredMsg':
+      'Não é possível seguir para o pagamento com ela. Para continuar, retire a poltrona do carrinho e faça uma nova reserva.',
+    'cp.holdExpiredBlock':
+      'A reserva de uma poltrona venceu: retire a poltrona do carrinho e faça uma nova reserva para continuar.',
     'cp.removeSeat': 'Retirar poltrona',
     'cp.removeSeatOf': 'Retirar {name} do carrinho',
     'cp.summary': 'Resumo',
@@ -863,8 +865,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'spay.s.expiredTitle': 'O Pix venceu',
     'spay.s.expiredTitleBoleto': 'O boleto venceu',
     'spay.s.expiredAmount': '{amount} · pedido {order} · venceu {due}',
-    'spay.s.expiredNote': 'O {plan} não foi ativado. Para assinar, escolha o plano de novo.',
-    'spay.s.expiredNote.store': 'O pedido não foi pago e os itens não foram liberados. Para comprar, faça um novo pedido.',
+    'spay.s.expiredNote':
+      'O {plan} não foi ativado. Para assinar, escolha o plano de novo.',
+    'spay.s.expiredNote.store':
+      'O pedido não foi pago e os itens não foram liberados. Para comprar, faça um novo pedido.',
     'spay.s.expiredCta': 'Ver os planos',
     'spay.s.expiredCta.store': 'Ir para a loja',
     'spay.s.pixTitle': 'Pague o Pix para ativar o {plan}',
@@ -1210,6 +1214,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
       'Algumas experiências também estão à venda na loja, para você ou para presentear. O voucher da compra aparece em Meus resgates.',
     'sp.purchase': 'Compra · {price}',
     'sp.used': 'Utilizado em {date}',
+    'sp.expired': 'Expirado em {date}',
+    'sp.validUntil': 'válido até {date}',
     'sp.col.paid': 'Pontos ou valor',
     // carteirinha digital (item 8)
     'sc.title': 'Carteirinha digital',
@@ -1251,16 +1257,19 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'acc.t.socio': 'Meu sócio-torcedor',
     'acc.t.orders': 'Meus pedidos',
     'acc.t.vouchers': 'Meus vouchers',
-    'acc.l.vouchers': 'Experiências compradas na loja ou resgatadas com pontos.',
+    'acc.l.vouchers':
+      'Experiências compradas na loja ou resgatadas com pontos.',
     // Meus vouchers e voucher no detalhe do pedido (08/11)
     'vc.filter': 'Filtrar vouchers',
     'vc.f.all': 'Todos',
     'vc.f.valid': 'Válidos',
     'vc.f.used': 'Utilizados',
     'vc.f.cancelled': 'Cancelados',
+    'vc.f.expired': 'Expirados',
     'vc.s.valid': 'Válido',
     'vc.s.used': 'Utilizado',
     'vc.s.cancelled': 'Cancelado',
+    'vc.s.expired': 'Expirado',
     'vc.code': 'Voucher',
     'vc.copy': 'Copiar',
     'vc.copied': 'Copiado',
@@ -1272,6 +1281,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'vc.paid': 'Valor',
     'vc.usedAt': 'Utilizado em',
     'vc.cancelledAt': 'Cancelado em',
+    'vc.validUntil': 'Válido até',
+    'vc.expiredAt': 'Expirou em',
+    'vc.expiredText':
+      'Este voucher não foi usado até a data da experiência e não vale mais.',
     'vc.note':
       'Apresente o código no dia da experiência, no celular ou impresso. Cada voucher vale uma vez.',
     'vc.noneFilter': 'Nenhum voucher nesta situação.',
@@ -1289,10 +1302,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'mi.f.AGUARDANDO_PAGAMENTO': 'Aguardando pagamento',
     'mi.f.UTILIZADO': 'Utilizados',
     'mi.f.CANCELADO': 'Cancelados',
+    'mi.f.EXPIRADO': 'Expirados',
     'mi.s.VALIDO': 'Válido',
     'mi.s.AGUARDANDO_PAGAMENTO': 'Aguardando pagamento',
     'mi.s.UTILIZADO': 'Utilizado',
     'mi.s.CANCELADO': 'Cancelado',
+    'mi.s.EXPIRADO': 'Expirado',
     'mi.upcoming': 'Próximos jogos',
     'mi.past': 'Jogos que já aconteceram',
     'mi.count1': '1 ingresso',
@@ -1310,6 +1325,9 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'mi.soldAt': 'Comprado em',
     'mi.usedAt': 'Entrada no estádio',
     'mi.cancelledAt': 'Cancelado em',
+    'mi.expiredAt': 'Expirou em',
+    'mi.expiredText':
+      'Este ingresso não foi utilizado até 3 horas depois do início do jogo e não vale mais.',
     'mi.refund': 'reembolso de {v}',
     'mi.pendingText':
       'O ingresso passa a valer quando o pagamento do Pix ou do boleto for confirmado.',
@@ -1323,6 +1341,7 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'mi.e.TROCA_POLTRONA': 'Troca de poltrona',
     'mi.e.TROCA_TITULAR': 'Troca de quem vai usar',
     'mi.e.CANCELAMENTO': 'Cancelamento',
+    'mi.e.EXPIRACAO': 'Expirou sem uso',
     'mi.e.UTILIZACAO': 'Entrada no estádio',
     'mi.note':
       'Cada ingresso vale para uma pessoa e uma entrada. Para trocar a poltrona, quem vai usar ou cancelar, fale com o atendimento.',
@@ -1414,12 +1433,16 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'acc.od.tl.liberado': 'Ingressos e benefícios liberados',
     'acc.od.tl.cancelado': 'Cancelado',
     'acc.od.tl.rastreio': 'Código de rastreio:',
-    'acc.od.tl.pend.pago': 'O pedido passa pela análise antifraude e pela confirmação do pagamento.',
+    'acc.od.tl.pend.pago':
+      'O pedido passa pela análise antifraude e pela confirmação do pagamento.',
     'acc.od.tl.pend.aguardando': 'Aguardando o pagamento do Pix ou do boleto.',
-    'acc.od.tl.pend.separacao': 'O centro de distribuição separa e embala os produtos.',
-    'acc.od.tl.pend.enviado': 'O código de rastreio aparece aqui quando o pedido sair.',
+    'acc.od.tl.pend.separacao':
+      'O centro de distribuição separa e embala os produtos.',
+    'acc.od.tl.pend.enviado':
+      'O código de rastreio aparece aqui quando o pedido sair.',
     'acc.od.tl.pend.pronto': 'Avisamos por e-mail quando estiver na loja.',
-    'acc.od.tl.pend.retirado': 'Leve um documento com foto e o número do pedido.',
+    'acc.od.tl.pend.retirado':
+      'Leve um documento com foto e o número do pedido.',
     'acc.od.tl.pend.liberado': 'Logo depois da confirmação do pagamento.',
     'acc.od.ship': 'Itens a entregar',
     'acc.od.pickup': 'Itens para retirar',
@@ -1442,26 +1465,33 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.hero.kicker': 'Camisetas sob demanda · Drop no ar',
     'me.hero.t1': 'Flamengo',
     'me.hero.t2': 'do seu jeito',
-    'me.hero.txt': 'Escolha a estampa, monte a camiseta do seu jeito e a estamparia parceira produz só para você. Cada estampa fica à venda até a sua data; depois, vai para o acervo.',
+    'me.hero.txt':
+      'Escolha a estampa, monte a camiseta do seu jeito e a estamparia parceira produz só para você. Cada estampa fica à venda até a sua data; depois, vai para o acervo.',
     'me.verEstampas': 'Ver estampas',
     'me.verAcervo': 'Ver o acervo',
     'me.verDrop': 'Ver o drop',
     'me.como.t': 'Como funciona',
     'me.como.1.t': 'Escolha a estampa',
-    'me.como.1.d': 'Três linhas: História, Urubu e Jogadores. Cada estampa tem data para sair de linha.',
+    'me.como.1.d':
+      'Três linhas: História, Urubu e Jogadores. Cada estampa tem data para sair de linha.',
     'me.como.2.t': 'Monte a camiseta',
-    'me.como.2.d': 'Masculina, feminina ou infantil; algodão, poliéster ou oversized; preta, branca ou cinza.',
+    'me.como.2.d':
+      'Masculina, feminina ou infantil; algodão, poliéster ou oversized; preta, branca ou cinza.',
     'me.como.3.t': 'Produzida sob demanda',
-    'me.como.3.d': 'A estamparia parceira produz depois da compra. Dá para cancelar até entrar em produção.',
+    'me.como.3.d':
+      'A estamparia parceira produz depois da compra. Dá para cancelar até entrar em produção.',
     'me.como.4.t': 'Selo de autenticidade',
-    'me.como.4.d': 'Cada peça sai com número de série na etiqueta e chega na sua casa.',
+    'me.como.4.d':
+      'Cada peça sai com número de série na etiqueta e chega na sua casa.',
     'me.drops.t': 'Drops no ar',
     'me.drop.n': 'Drop {n}',
-    'me.drop.resumo': '{n} estampas em {l} linhas · cada estampa sai de linha na sua data',
+    'me.drop.resumo':
+      '{n} estampas em {l} linhas · cada estampa sai de linha na sua data',
     'me.encerraPrimeiro': 'Encerra primeiro: {n} · até {d}',
     'me.horarioBrasilia': 'Horários de Brasília.',
     'me.semDrop.t': 'Nenhum drop no ar agora',
-    'me.semDrop.d': 'O próximo drop ainda não tem data. Veja o acervo e ative o aviso das estampas que você quer de volta.',
+    'me.semDrop.d':
+      'O próximo drop ainda não tem data. Veja o acervo e ative o aviso das estampas que você quer de volta.',
     'me.linhas.t': 'Linhas à venda',
     'me.linha': 'Linha',
     'me.linhaDe': 'Linha {l}',
@@ -1473,7 +1503,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.mostrando': 'Mostrando {a} de {b} estampas',
     'me.carregarMais': 'Carregar mais estampas',
     'me.aPartir': 'a partir de {v}',
-    'me.acervo.d': 'Aqui ficam as estampas que saíram de linha. Elas não estão mais à venda, mas podem voltar em um próximo drop. Ative o aviso e a gente te conta.',
+    'me.acervo.d':
+      'Aqui ficam as estampas que saíram de linha. Elas não estão mais à venda, mas podem voltar em um próximo drop. Ative o aviso e a gente te conta.',
     'me.acervo.vazio.t': 'O acervo ainda está vazio',
     'me.acervo.vazio.d': 'Quando uma estampa sair de linha, ela aparece aqui.',
     'me.sit.ULTIMAS_48H': 'Últimas 48 h',
@@ -1520,23 +1551,29 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.faixaPreco': 'Faixa de preço',
     'me.minimo': 'Mínimo (R$)',
     'me.maximo': 'Máximo (R$)',
-    'me.precoDica': 'Vale para o preço inicial de cada versão (masculina, feminina e infantil).',
+    'me.precoDica':
+      'Vale para o preço inicial de cada versão (masculina, feminina e infantil).',
     'me.encontrada1': '1 estampa encontrada · nada muda até você aplicar',
     'me.encontradasN': '{n} estampas encontradas · nada muda até você aplicar',
     'me.semResultado.t': 'Nenhuma estampa com esses filtros',
-    'me.semResultado.d': 'Tente outra linha, inclua mais faixas de disponibilidade ou aumente a faixa de preço.',
+    'me.semResultado.d':
+      'Tente outra linha, inclua mais faixas de disponibilidade ou aumente a faixa de preço.',
     'me.estampaIdeN': 'Estampa {i} / {n}',
     'me.anterior': 'Estampa anterior da linha {l}',
     'me.proxima': 'Próxima estampa da linha {l}',
     'me.estampasDaLinha': 'Estampas da linha {l}',
     'me.aviso.botao': 'Avise-me se voltar',
-    'me.aviso.txt': '{n} saiu de linha. Se o clube relançar esta estampa em um novo drop, mandamos um e-mail.',
+    'me.aviso.txt':
+      '{n} saiu de linha. Se o clube relançar esta estampa em um novo drop, mandamos um e-mail.',
     'me.aviso.email': 'E-mail',
     'me.aviso.emailDica': 'Se você estiver logado, preenchemos para você.',
     'me.aviso.emailVazio': 'Informe o e-mail para receber o aviso.',
-    'me.aviso.emailInvalido': 'E-mail inválido: confira o endereço (ex.: nome@email.com).',
-    'me.aviso.consent': 'Quero receber um e-mail se esta estampa voltar em um novo drop.',
-    'me.aviso.finalidade': 'Finalidade: usamos seu e-mail só para este aviso. Você pode cancelar quando quiser.',
+    'me.aviso.emailInvalido':
+      'E-mail inválido: confira o endereço (ex.: nome@email.com).',
+    'me.aviso.consent':
+      'Quero receber um e-mail se esta estampa voltar em um novo drop.',
+    'me.aviso.finalidade':
+      'Finalidade: usamos seu e-mail só para este aviso. Você pode cancelar quando quiser.',
     'me.aviso.consentErro': 'Marque a autorização para receber este aviso.',
     'me.aviso.enviar': 'Quero ser avisado',
     'me.aviso.ativado': 'Aviso ativado',
@@ -1547,23 +1584,28 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.tecido.POL': 'Poliéster',
     'me.tecido.OVS': 'Oversized',
     'me.tecido.ALG.d': '100% algodão penteado, toque macio, corte regular.',
-    'me.tecido.POL.d': 'Poliéster com toque de algodão, leve e de secagem rápida, corte regular.',
+    'me.tecido.POL.d':
+      'Poliéster com toque de algodão, leve e de secagem rápida, corte regular.',
     'me.tecido.OVS.d': 'Algodão encorpado, corte amplo com ombro caído.',
     'me.c.nome': 'Estampa {n}',
     'me.c.sobDemanda': 'produção sob demanda',
     'me.c.adicionada': 'Camiseta adicionada',
-    'me.c.saiu': 'Esta estampa saiu de linha e não pode mais ser comprada. Remova o item para finalizar.',
+    'me.c.saiu':
+      'Esta estampa saiu de linha e não pode mais ser comprada. Remova o item para finalizar.',
     'me.c.bloqueio': 'Remova a estampa que saiu de linha para continuar.',
     'me.c.editar': 'Editar',
     'me.c.editarDe': 'Editar {n}',
-    'me.c.nota': 'Camiseta e estampa formam um item só: cada combinação de estampa, modelo, tecido, cor e tamanho é uma linha do carrinho.',
+    'me.c.nota':
+      'Camiseta e estampa formam um item só: cada combinação de estampa, modelo, tecido, cor e tamanho é uma linha do carrinho.',
     'me.g.giro': 'visualização 360°',
     'me.g.angulo': 'Camiseta vista de {a}. Use as setas ← → para girar.',
     'me.g.dica': '360° · {a} · arraste ou use ← →',
     'me.g.slot': 'A arte entra aqui',
     'me.g.modeloAlt': 'Camiseta {m} no modelo',
-    'me.g.modeloNota': 'Foto ilustrativa, sem a estampa: as fotos no modelo com cada arte chegam com a estamparia.',
-    'me.g.semArte': 'A arte desta estampa ainda não foi enviada: vale a ilustração da vitrine.',
+    'me.g.modeloNota':
+      'Foto ilustrativa, sem a estampa: as fotos no modelo com cada arte chegam com a estamparia.',
+    'me.g.semArte':
+      'A arte desta estampa ainda não foi enviada: vale a ilustração da vitrine.',
     'me.g.frente': 'Frente',
     'me.g.lado': 'Lado',
     'me.g.costas': 'Costas',
@@ -1582,7 +1624,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.p.escolherA': 'Escolher a estampa',
     'me.p.avisoTecido': '{m} não tem {t}: mudamos para {n}.',
     'me.p.avisoCor': 'A cor {c} não combina com esta arte: mudamos para {n}.',
-    'me.p.avisoTamanho': 'O tamanho {t} não existe em {c}. Escolha outro tamanho.',
+    'me.p.avisoTamanho':
+      'O tamanho {t} não existe em {c}. Escolha outro tamanho.',
     'me.p.erroTamanho': 'Escolha o tamanho para adicionar ao carrinho.',
     'me.p.erro': 'Não deu para adicionar agora. Tente de novo.',
     'me.p.ate': 'À venda até {d} (Brasília)',
@@ -1591,7 +1634,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.p.semEstampaT': 'Camiseta Mengo Estúdio',
     'me.p.camiseta': 'Camiseta',
     'me.p.estampa': 'Estampa',
-    'me.p.desc': 'A arte vai na frente inteira da camiseta. Cada estampa fica à venda só até a data dela; depois, vai para o acervo.',
+    'me.p.desc':
+      'A arte vai na frente inteira da camiseta. Cada estampa fica à venda só até a data dela; depois, vai para o acervo.',
     'me.p.outras': 'Outras estampas',
     'me.p.verOutras': 'Ver outras estampas',
     'me.p.modelo': 'Modelo:',
@@ -1615,21 +1659,27 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.p.escolhaTamanho': 'Escolha o tamanho',
     'me.p.sobre': 'Sobre o produto',
     'me.p.sobre.arte': 'Arte:',
-    'me.p.sobre.arteD': '{n}, linha {l} ({d}), aplicada na frente inteira sem distorcer a proporção da arte.',
+    'me.p.sobre.arteD':
+      '{n}, linha {l} ({d}), aplicada na frente inteira sem distorcer a proporção da arte.',
     'me.p.sobre.tecido': 'Tecido:',
     'me.p.sobre.demanda': 'Produção sob demanda:',
-    'me.p.sobre.demandaD': 'feita pela estamparia parceira depois da compra; prazo de produção e entrega a confirmar.',
+    'me.p.sobre.demandaD':
+      'feita pela estamparia parceira depois da compra; prazo de produção e entrega a confirmar.',
     'me.p.sobre.selo': 'Autenticidade:',
-    'me.p.sobre.seloD': 'produto oficial Flamengo, com número de série na etiqueta.',
+    'me.p.sobre.seloD':
+      'produto oficial Flamengo, com número de série na etiqueta.',
     'me.p.maisDa': 'Mais da linha {l}',
     'me.p.verLinha': 'Ver toda a linha {l}',
     'me.p.deOutras': 'De outras linhas',
-    'me.p.medidasDe': 'Camiseta <strong>{c}</strong>. Medidas da peça, em centímetros.',
+    'me.p.medidasDe':
+      'Camiseta <strong>{c}</strong>. Medidas da peça, em centímetros.',
     'me.p.largura': 'Largura (A)',
     'me.p.comprimento': 'Comprimento (B)',
     'me.p.comoMedir': 'Como medir:',
-    'me.p.comoMedirD': 'largura (A) de uma axila à outra com a peça esticada; comprimento (B) do ombro até a barra.',
-    'me.p.medidasNota': 'Medidas de exemplo: confirmar com a estamparia parceira.',
+    'me.p.comoMedirD':
+      'largura (A) de uma axila à outra com a peça esticada; comprimento (B) do ombro até a barra.',
+    'me.p.medidasNota':
+      'Medidas de exemplo: confirmar com a estamparia parceira.',
     // Mengo Estúdio nos pedidos (08/11, PR 4)
     'me.sit.RECEBIDO': 'Recebido',
     'me.sit.EM_PRODUCAO': 'Em produção',
@@ -1647,25 +1697,31 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.o.pend.ENVIADO': 'Depois da produção (frete a definir).',
     'me.o.pend.ENTREGUE': '—',
     'me.o.rastreio': 'Rastreio',
-    'me.o.rastreioNota': 'Código de rastreio demonstrativo (Correios a integrar).',
+    'me.o.rastreioNota':
+      'Código de rastreio demonstrativo (Correios a integrar).',
     'me.o.selo': 'Selo de autenticidade',
     'me.o.seloNota': 'Número de série na etiqueta:',
     'me.o.acoes': 'Ações',
     'me.o.cancelar': 'Cancelar pedido',
     'me.o.cancelarDica': 'Só enquanto o pedido não entrou em produção.',
-    'me.o.naoCancela': 'O pedido já entrou em produção e não pode mais ser cancelado. Depois da entrega, você poderá pedir a devolução.',
-    'me.o.jaCancelado': 'Pedido cancelado. O estorno vai para a mesma forma de pagamento; o prazo depende do banco.',
+    'me.o.naoCancela':
+      'O pedido já entrou em produção e não pode mais ser cancelado. Depois da entrega, você poderá pedir a devolução.',
+    'me.o.jaCancelado':
+      'Pedido cancelado. O estorno vai para a mesma forma de pagamento; o prazo depende do banco.',
     'me.o.falar': 'Falar com a loja',
     'me.o.erro': 'Não deu para cancelar agora. Tente de novo.',
     'me.o.manter': 'Manter pedido',
     'me.o.m.pergunta.t': 'Cancelar pedido?',
-    'me.o.m.pergunta.x': 'O pedido {code} ainda não entrou em produção. Ao cancelar, o estorno de {v} vai para a mesma forma de pagamento.',
+    'me.o.m.pergunta.x':
+      'O pedido {code} ainda não entrou em produção. Ao cancelar, o estorno de {v} vai para a mesma forma de pagamento.',
     'me.o.m.pergunta.b': 'Cancelar pedido',
     'me.o.m.enviando.t': 'Cancelando…',
-    'me.o.m.enviando.x': 'Estamos avisando a estamparia. Isso leva alguns segundos.',
+    'me.o.m.enviando.x':
+      'Estamos avisando a estamparia. Isso leva alguns segundos.',
     'me.o.m.enviando.b': 'Cancelando…',
     'me.o.m.falha.t': 'Não deu para falar com a estamparia',
-    'me.o.m.falha.x': 'A comunicação falhou e nada foi cancelado ainda. Tente de novo em instantes; se continuar, fale com a loja.',
+    'me.o.m.falha.x':
+      'A comunicação falhou e nada foi cancelado ainda. Tente de novo em instantes; se continuar, fale com a loja.',
     'me.o.m.falha.b': 'Tentar de novo',
     'me.o.filtro': 'Mostrar pedidos de',
     'me.o.origem.todos': 'Todos',
@@ -1678,10 +1734,14 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.o.devolverDica': 'Defeito, erro de produção ou arrependimento.',
     'me.o.verDevolucao': 'Acompanhar a devolução',
     'me.o.verResultado': 'Ver a devolução',
-    'me.o.comDevolucao': 'A devolução deste pedido foi pedida. Acompanhe pelo botão abaixo.',
-    'me.o.devolucaoConcluida': 'Devolução concluída. Veja o resultado pelo botão abaixo.',
-    'me.o.reimpressao': 'Reimpressão sem custo: a estamparia produz a peça nova e envia para você.',
-    'me.o.entregue': 'Pedido entregue. Se houver algum problema, peça a devolução.',
+    'me.o.comDevolucao':
+      'A devolução deste pedido foi pedida. Acompanhe pelo botão abaixo.',
+    'me.o.devolucaoConcluida':
+      'Devolução concluída. Veja o resultado pelo botão abaixo.',
+    'me.o.reimpressao':
+      'Reimpressão sem custo: a estamparia produz a peça nova e envia para você.',
+    'me.o.entregue':
+      'Pedido entregue. Se houver algum problema, peça a devolução.',
     'me.d.pedido': 'Pedido {code}',
     'me.d.titulo': 'Devolução',
     'me.d.semPedido': 'Este pedido não tem camiseta do Mengo Estúdio.',
@@ -1691,7 +1751,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.passo.acomp': 'Acompanhamento',
     'me.d.passo.resultado': 'Resultado',
     'me.d.indisponivel.t': 'Devolução ainda não disponível',
-    'me.d.indisponivel.x': 'A devolução fica disponível depois da entrega do pedido.',
+    'me.d.indisponivel.x':
+      'A devolução fica disponível depois da entrega do pedido.',
     'me.d.voltarPedido': 'Voltar ao pedido',
     'me.d.qualMotivo': 'Qual o motivo?',
     'me.d.m.DEFEITO': 'Defeito na peça',
@@ -1703,9 +1764,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.prefere': 'O que você prefere?',
     'me.d.s.REEMBOLSO': 'Reembolso',
     'me.d.s.REIMPRESSAO': 'Reimpressão',
-    'me.d.sd.REEMBOLSO': 'O valor volta para a mesma forma de pagamento depois que a estamparia receber a peça.',
-    'me.d.sd.REIMPRESSAO': 'A estamparia produz uma peça nova igual, sem custo, e envia para você.',
-    'me.d.arrependimento': 'Arrependimento: a devolução vira reembolso, dentro do prazo de arrependimento (regra comercial a confirmar).',
+    'me.d.sd.REEMBOLSO':
+      'O valor volta para a mesma forma de pagamento depois que a estamparia receber a peça.',
+    'me.d.sd.REIMPRESSAO':
+      'A estamparia produz uma peça nova igual, sem custo, e envia para você.',
+    'me.d.arrependimento':
+      'Arrependimento: a devolução vira reembolso, dentro do prazo de arrependimento (regra comercial a confirmar).',
     'me.d.conte': 'Conte o que aconteceu (opcional)',
     'me.d.enviando': 'Enviando…',
     'me.d.continuar': 'Continuar',
@@ -1715,16 +1779,20 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.comoEnviar': 'Como enviar a peça',
     'me.d.codigo': 'Código de postagem (demonstrativo)',
     'me.d.i1': 'Coloque a camiseta, com a etiqueta, em uma embalagem fechada.',
-    'me.d.i2': 'Leve a uma agência dos Correios em até 7 dias e informe o código de postagem.',
+    'me.d.i2':
+      'Leve a uma agência dos Correios em até 7 dias e informe o código de postagem.',
     'me.d.i3': 'Guarde o comprovante. O envio é por conta da loja.',
     'me.d.resumo': 'Motivo: {m} · {s}',
     'me.d.enviei': 'Já enviei a peça',
     'me.d.r.reimpressao': 'Reimpressão a caminho',
     'me.d.r.reembolso': 'Reembolso aprovado',
-    'me.d.r.reimpressaoX': 'A estamparia confirmou o recebimento e já está produzindo uma peça nova igual, sem custo. Ela segue o andamento de um pedido novo.',
-    'me.d.r.reembolsoX': 'A estamparia confirmou o recebimento. O reembolso de {v} vai para a mesma forma de pagamento; o prazo depende do banco.',
+    'me.d.r.reimpressaoX':
+      'A estamparia confirmou o recebimento e já está produzindo uma peça nova igual, sem custo. Ela segue o andamento de um pedido novo.',
+    'me.d.r.reembolsoX':
+      'A estamparia confirmou o recebimento. O reembolso de {v} vai para a mesma forma de pagamento; o prazo depende do banco.',
     'me.d.aguardando': 'Aguardando a estamparia.',
-    'me.d.aguardandoX': 'A confirmação do recebimento leva alguns dias. Avisamos por e-mail.',
+    'me.d.aguardandoX':
+      'A confirmação do recebimento leva alguns dias. Avisamos por e-mail.',
     'me.d.verReimpressao': 'Ver o pedido de reimpressão {code}',
     'me.d.a.solicitada': 'Devolução solicitada',
     'me.d.a.enviada': 'Peça enviada por você',
@@ -1735,9 +1803,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.a.aguardando': 'aguardando confirmação',
     'me.d.a.depois': 'depois da confirmação',
     'me.demo.titulo': 'Painel da demonstração',
-    'me.demo.sub': 'Área do apresentador: separada da jornada do torcedor e fora dos menus da loja.',
-    'me.demo.aviso': 'Tudo aqui é simulado e vale só para os usuários de teste da demo. Nada é cobrado nem enviado à estamparia de verdade.',
-    'me.demo.proibido': 'O painel da demonstração é só para os usuários de teste (torcedorN@example.com).',
+    'me.demo.sub':
+      'Área do apresentador: separada da jornada do torcedor e fora dos menus da loja.',
+    'me.demo.aviso':
+      'Tudo aqui é simulado e vale só para os usuários de teste da demo. Nada é cobrado nem enviado à estamparia de verdade.',
+    'me.demo.proibido':
+      'O painel da demonstração é só para os usuários de teste (torcedorN@example.com).',
     'me.demo.erro': 'Não deu para falar com o servidor. Tente de novo.',
     'me.demo.relogio': 'Relógio da demo',
     'me.demo.agora': 'Agora (Brasília):',
@@ -1746,7 +1817,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.demo.mais1d': '+1 dia',
     'me.demo.mais7d': '+7 dias',
     'me.demo.horaReal': 'Hora real',
-    'me.demo.relogioNota': 'Avançar o relógio faz as estampas mudarem de faixa (Nova → Últimos dias → Últimas 48 h → Encerrada) em todas as telas.',
+    'me.demo.relogioNota':
+      'Avançar o relógio faz as estampas mudarem de faixa (Nova → Últimos dias → Últimas 48 h → Encerrada) em todas as telas.',
     'me.demo.prazo': 'Prazo de uma estampa',
     'me.demo.situacao': 'Situação:',
     'me.demo.sit.ENCERRADA': 'Encerrada',
@@ -1762,12 +1834,14 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.demo.pag.APROVAR': 'Aprovar',
     'me.demo.pag.RECUSAR_UMA_VEZ': 'Recusar uma vez',
     'me.demo.pag.RECUSAR': 'Recusar sempre',
-    'me.demo.pagNota': '“Recusar uma vez”: a primeira tentativa é recusada e a seguinte aprovada, sem pedido duplicado. Vale para carrinho com camiseta do Estúdio.',
+    'me.demo.pagNota':
+      '“Recusar uma vez”: a primeira tentativa é recusada e a seguinte aprovada, sem pedido duplicado. Vale para carrinho com camiseta do Estúdio.',
     'me.demo.cancelamento': 'Resposta da estamparia ao cancelamento',
     'me.demo.can.ACEITO': 'Aceita',
     'me.demo.can.RECUSADO': 'Recusa (entrou em produção)',
     'me.demo.can.FALHA': 'Falha de comunicação',
-    'me.demo.canNota': 'Recusa e falha valem para um pedido de cancelamento; depois volta a aceitar.',
+    'me.demo.canNota':
+      'Recusa e falha valem para um pedido de cancelamento; depois volta a aceitar.',
     'me.demo.pedidos': 'Seus pedidos do Estúdio',
     'me.demo.semPedidos': 'Nenhum pedido do Mengo Estúdio neste usuário ainda.',
     'me.demo.pedido': 'Pedido',
@@ -1779,7 +1853,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.demo.avisosX': '{n} inscrições, {p} aguardando aviso.',
     'me.demo.relancar': 'Simular relançamento (avisar todos)',
     'me.demo.restaurar': 'Restaurar a demo',
-    'me.demo.restaurarX': 'Volta o relógio, os prazos e as respostas simuladas ao ponto de partida. Os pedidos de teste ficam.',
+    'me.demo.restaurarX':
+      'Volta o relógio, os prazos e as respostas simuladas ao ponto de partida. Os pedidos de teste ficam.',
     'me.demo.restaurarB': 'Restaurar dados da demo',
   },
 
@@ -2262,8 +2337,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'cp.hold': 'Seat held for {t} more',
     'cp.holdExpired': 'Hold expired',
     'cp.holdExpiredTitle': 'Your seat hold has expired',
-    'cp.holdExpiredMsg': 'You cannot go on to payment with it. To continue, remove the seat from the cart and make a new reservation.',
-    'cp.holdExpiredBlock': 'A seat hold has expired: remove the seat from the cart and make a new reservation to continue.',
+    'cp.holdExpiredMsg':
+      'You cannot go on to payment with it. To continue, remove the seat from the cart and make a new reservation.',
+    'cp.holdExpiredBlock':
+      'A seat hold has expired: remove the seat from the cart and make a new reservation to continue.',
     'cp.removeSeat': 'Remove seat',
     'cp.removeSeatOf': 'Remove {name} from the cart',
     'cp.summary': 'Summary',
@@ -2622,8 +2699,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'spay.s.expiredTitle': 'The Pix has expired',
     'spay.s.expiredTitleBoleto': 'The boleto has expired',
     'spay.s.expiredAmount': '{amount} · order {order} · expired {due}',
-    'spay.s.expiredNote': '{plan} was not activated. To join, choose the plan again.',
-    'spay.s.expiredNote.store': 'The order was not paid and the items were not released. To buy them, place a new order.',
+    'spay.s.expiredNote':
+      '{plan} was not activated. To join, choose the plan again.',
+    'spay.s.expiredNote.store':
+      'The order was not paid and the items were not released. To buy them, place a new order.',
     'spay.s.expiredCta': 'See the plans',
     'spay.s.expiredCta.store': 'Go to the store',
     'spay.s.pixTitle': 'Pay the Pix to start {plan}',
@@ -2969,6 +3048,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
       'Some experiences are also sold in the store, for you or as a gift. The purchase voucher shows up in My redemptions.',
     'sp.purchase': 'Purchase · {price}',
     'sp.used': 'Used on {date}',
+    'sp.expired': 'Expired on {date}',
+    'sp.validUntil': 'valid until {date}',
     'sp.col.paid': 'Points or amount',
     // digital membership card (item 8)
     'sc.title': 'Digital membership card',
@@ -3010,16 +3091,19 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'acc.t.socio': 'My membership',
     'acc.t.orders': 'My orders',
     'acc.t.vouchers': 'My vouchers',
-    'acc.l.vouchers': 'Experiences bought in the store or redeemed with points.',
+    'acc.l.vouchers':
+      'Experiences bought in the store or redeemed with points.',
     // My vouchers and the voucher in the order details (08/11)
     'vc.filter': 'Filter vouchers',
     'vc.f.all': 'All',
     'vc.f.valid': 'Valid',
     'vc.f.used': 'Used',
     'vc.f.cancelled': 'Cancelled',
+    'vc.f.expired': 'Expired',
     'vc.s.valid': 'Valid',
     'vc.s.used': 'Used',
     'vc.s.cancelled': 'Cancelled',
+    'vc.s.expired': 'Expired',
     'vc.code': 'Voucher',
     'vc.copy': 'Copy',
     'vc.copied': 'Copied',
@@ -3031,6 +3115,10 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'vc.paid': 'Price',
     'vc.usedAt': 'Used on',
     'vc.cancelledAt': 'Cancelled on',
+    'vc.validUntil': 'Valid until',
+    'vc.expiredAt': 'Expired on',
+    'vc.expiredText':
+      'This voucher was not used by the experience date and is no longer valid.',
     'vc.note':
       'Show the code on the day of the experience, on your phone or printed. Each voucher works once.',
     'vc.noneFilter': 'No vouchers with this status.',
@@ -3048,10 +3136,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'mi.f.AGUARDANDO_PAGAMENTO': 'Awaiting payment',
     'mi.f.UTILIZADO': 'Used',
     'mi.f.CANCELADO': 'Cancelled',
+    'mi.f.EXPIRADO': 'Expired',
     'mi.s.VALIDO': 'Valid',
     'mi.s.AGUARDANDO_PAGAMENTO': 'Awaiting payment',
     'mi.s.UTILIZADO': 'Used',
     'mi.s.CANCELADO': 'Cancelled',
+    'mi.s.EXPIRADO': 'Expired',
     'mi.upcoming': 'Upcoming matches',
     'mi.past': 'Past matches',
     'mi.count1': '1 ticket',
@@ -3069,6 +3159,9 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'mi.soldAt': 'Bought on',
     'mi.usedAt': 'Stadium entry',
     'mi.cancelledAt': 'Cancelled on',
+    'mi.expiredAt': 'Expired on',
+    'mi.expiredText':
+      'This ticket was not used until 3 hours after kickoff and is no longer valid.',
     'mi.refund': 'refund of {v}',
     'mi.pendingText':
       'The ticket becomes valid once the Pix or boleto payment is confirmed.',
@@ -3081,6 +3174,7 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'mi.e.TROCA_POLTRONA': 'Seat change',
     'mi.e.TROCA_TITULAR': 'Holder change',
     'mi.e.CANCELAMENTO': 'Cancellation',
+    'mi.e.EXPIRACAO': 'Expired unused',
     'mi.e.UTILIZACAO': 'Stadium entry',
     'mi.note':
       'Each ticket is valid for one person and one entry. To change the seat or holder, or to cancel, contact customer service.',
@@ -3171,10 +3265,13 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'acc.od.tl.liberado': 'Tickets and benefits released',
     'acc.od.tl.cancelado': 'Cancelled',
     'acc.od.tl.rastreio': 'Tracking code:',
-    'acc.od.tl.pend.pago': 'The order goes through the fraud check and payment confirmation.',
+    'acc.od.tl.pend.pago':
+      'The order goes through the fraud check and payment confirmation.',
     'acc.od.tl.pend.aguardando': 'Waiting for the Pix or boleto payment.',
-    'acc.od.tl.pend.separacao': 'The distribution center picks and packs the products.',
-    'acc.od.tl.pend.enviado': 'The tracking code shows up here once the order ships.',
+    'acc.od.tl.pend.separacao':
+      'The distribution center picks and packs the products.',
+    'acc.od.tl.pend.enviado':
+      'The tracking code shows up here once the order ships.',
     'acc.od.tl.pend.pronto': 'We email you when it is at the store.',
     'acc.od.tl.pend.retirado': 'Bring a photo ID and the order number.',
     'acc.od.tl.pend.liberado': 'Right after the payment is confirmed.',
@@ -3199,26 +3296,33 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.hero.kicker': 'On-demand T-shirts · Drop live',
     'me.hero.t1': 'Flamengo',
     'me.hero.t2': 'your way',
-    'me.hero.txt': 'Pick a print, build your T-shirt and our partner print shop makes it just for you. Each print is on sale until its date; then it goes to the archive.',
+    'me.hero.txt':
+      'Pick a print, build your T-shirt and our partner print shop makes it just for you. Each print is on sale until its date; then it goes to the archive.',
     'me.verEstampas': 'See prints',
     'me.verAcervo': 'See the archive',
     'me.verDrop': 'See the drop',
     'me.como.t': 'How it works',
     'me.como.1.t': 'Pick a print',
-    'me.como.1.d': 'Three lines: History, Vulture and Players. Each print has a date to leave the line.',
+    'me.como.1.d':
+      'Three lines: History, Vulture and Players. Each print has a date to leave the line.',
     'me.como.2.t': 'Build your T-shirt',
-    'me.como.2.d': 'Men, women or kids; cotton, polyester or oversized; black, white or grey.',
+    'me.como.2.d':
+      'Men, women or kids; cotton, polyester or oversized; black, white or grey.',
     'me.como.3.t': 'Made on demand',
-    'me.como.3.d': 'The partner print shop makes it after you buy. You can cancel until production starts.',
+    'me.como.3.d':
+      'The partner print shop makes it after you buy. You can cancel until production starts.',
     'me.como.4.t': 'Authenticity seal',
-    'me.como.4.d': 'Every piece has a serial number on the label and is delivered to your home.',
+    'me.como.4.d':
+      'Every piece has a serial number on the label and is delivered to your home.',
     'me.drops.t': 'Live drops',
     'me.drop.n': 'Drop {n}',
-    'me.drop.resumo': '{n} prints in {l} lines · each print leaves the line on its date',
+    'me.drop.resumo':
+      '{n} prints in {l} lines · each print leaves the line on its date',
     'me.encerraPrimeiro': 'Ends first: {n} · until {d}',
     'me.horarioBrasilia': 'Brasília time.',
     'me.semDrop.t': 'No live drop right now',
-    'me.semDrop.d': 'The next drop has no date yet. See the archive and get notified about the prints you want back.',
+    'me.semDrop.d':
+      'The next drop has no date yet. See the archive and get notified about the prints you want back.',
     'me.linhas.t': 'Lines on sale',
     'me.linha': 'Line',
     'me.linhaDe': '{l} line',
@@ -3230,7 +3334,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.mostrando': 'Showing {a} of {b} prints',
     'me.carregarMais': 'Load more prints',
     'me.aPartir': 'from {v}',
-    'me.acervo.d': 'Prints that left the line live here. They are no longer on sale, but may come back in a future drop. Turn on the alert and we will let you know.',
+    'me.acervo.d':
+      'Prints that left the line live here. They are no longer on sale, but may come back in a future drop. Turn on the alert and we will let you know.',
     'me.acervo.vazio.t': 'The archive is still empty',
     'me.acervo.vazio.d': 'When a print leaves the line, it shows up here.',
     'me.sit.ULTIMAS_48H': 'Last 48 h',
@@ -3277,23 +3382,28 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.faixaPreco': 'Price range',
     'me.minimo': 'Minimum (R$)',
     'me.maximo': 'Maximum (R$)',
-    'me.precoDica': 'Applies to the starting price of each version (men, women and kids).',
+    'me.precoDica':
+      'Applies to the starting price of each version (men, women and kids).',
     'me.encontrada1': '1 print found · nothing changes until you apply',
     'me.encontradasN': '{n} prints found · nothing changes until you apply',
     'me.semResultado.t': 'No prints with these filters',
-    'me.semResultado.d': 'Try another line, include more availability options or widen the price range.',
+    'me.semResultado.d':
+      'Try another line, include more availability options or widen the price range.',
     'me.estampaIdeN': 'Print {i} / {n}',
     'me.anterior': 'Previous print of the {l} line',
     'me.proxima': 'Next print of the {l} line',
     'me.estampasDaLinha': 'Prints of the {l} line',
     'me.aviso.botao': 'Notify me if it returns',
-    'me.aviso.txt': '{n} left the line. If the club relaunches this print in a new drop, we will email you.',
+    'me.aviso.txt':
+      '{n} left the line. If the club relaunches this print in a new drop, we will email you.',
     'me.aviso.email': 'Email',
     'me.aviso.emailDica': 'If you are signed in, we fill it in for you.',
     'me.aviso.emailVazio': 'Enter your email to get the alert.',
-    'me.aviso.emailInvalido': 'Invalid email: check the address (e.g. name@email.com).',
+    'me.aviso.emailInvalido':
+      'Invalid email: check the address (e.g. name@email.com).',
     'me.aviso.consent': 'I want an email if this print returns in a new drop.',
-    'me.aviso.finalidade': 'Purpose: your email is used only for this alert. You can cancel anytime.',
+    'me.aviso.finalidade':
+      'Purpose: your email is used only for this alert. You can cancel anytime.',
     'me.aviso.consentErro': 'Tick the consent box to get this alert.',
     'me.aviso.enviar': 'Notify me',
     'me.aviso.ativado': 'Alert on',
@@ -3304,23 +3414,28 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.tecido.POL': 'Polyester',
     'me.tecido.OVS': 'Oversized',
     'me.tecido.ALG.d': '100% combed cotton, soft touch, regular fit.',
-    'me.tecido.POL.d': 'Cotton-feel polyester, light and quick-drying, regular fit.',
+    'me.tecido.POL.d':
+      'Cotton-feel polyester, light and quick-drying, regular fit.',
     'me.tecido.OVS.d': 'Heavyweight cotton, loose fit with dropped shoulders.',
     'me.c.nome': '{n} print',
     'me.c.sobDemanda': 'made on demand',
     'me.c.adicionada': 'T-shirt added',
-    'me.c.saiu': 'This print left the line and can no longer be bought. Remove the item to check out.',
+    'me.c.saiu':
+      'This print left the line and can no longer be bought. Remove the item to check out.',
     'me.c.bloqueio': 'Remove the print that left the line to continue.',
     'me.c.editar': 'Edit',
     'me.c.editarDe': 'Edit {n}',
-    'me.c.nota': 'T-shirt and print are one item: each combination of print, model, fabric, colour and size is a cart line.',
+    'me.c.nota':
+      'T-shirt and print are one item: each combination of print, model, fabric, colour and size is a cart line.',
     'me.g.giro': '360° view',
     'me.g.angulo': 'T-shirt seen from the {a}. Use the ← → keys to rotate.',
     'me.g.dica': '360° · {a} · drag or use ← →',
     'me.g.slot': 'The art goes here',
     'me.g.modeloAlt': '{m} T-shirt on a model',
-    'me.g.modeloNota': 'Illustrative photo, without the print: model photos with each art come from the print shop.',
-    'me.g.semArte': 'The art for this print has not been uploaded yet: the showcase illustration applies.',
+    'me.g.modeloNota':
+      'Illustrative photo, without the print: model photos with each art come from the print shop.',
+    'me.g.semArte':
+      'The art for this print has not been uploaded yet: the showcase illustration applies.',
     'me.g.frente': 'Front',
     'me.g.lado': 'Side',
     'me.g.costas': 'Back',
@@ -3348,7 +3463,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.p.semEstampaT': 'Mengo Estúdio T-shirt',
     'me.p.camiseta': 'T-shirt',
     'me.p.estampa': 'Print',
-    'me.p.desc': 'The art covers the whole front of the T-shirt. Each print is on sale only until its date; then it goes to the archive.',
+    'me.p.desc':
+      'The art covers the whole front of the T-shirt. Each print is on sale only until its date; then it goes to the archive.',
     'me.p.outras': 'Other prints',
     'me.p.verOutras': 'See other prints',
     'me.p.modelo': 'Model:',
@@ -3372,21 +3488,27 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.p.escolhaTamanho': 'Choose the size',
     'me.p.sobre': 'About the product',
     'me.p.sobre.arte': 'Art:',
-    'me.p.sobre.arteD': '{n}, {l} line ({d}), printed on the whole front without distorting the art.',
+    'me.p.sobre.arteD':
+      '{n}, {l} line ({d}), printed on the whole front without distorting the art.',
     'me.p.sobre.tecido': 'Fabric:',
     'me.p.sobre.demanda': 'Made on demand:',
-    'me.p.sobre.demandaD': 'made by the partner print shop after purchase; production and delivery time to be confirmed.',
+    'me.p.sobre.demandaD':
+      'made by the partner print shop after purchase; production and delivery time to be confirmed.',
     'me.p.sobre.selo': 'Authenticity:',
-    'me.p.sobre.seloD': 'official Flamengo product, with a serial number on the label.',
+    'me.p.sobre.seloD':
+      'official Flamengo product, with a serial number on the label.',
     'me.p.maisDa': 'More from the {l} line',
     'me.p.verLinha': 'See the whole {l} line',
     'me.p.deOutras': 'From other lines',
-    'me.p.medidasDe': 'T-shirt <strong>{c}</strong>. Garment measurements, in centimetres.',
+    'me.p.medidasDe':
+      'T-shirt <strong>{c}</strong>. Garment measurements, in centimetres.',
     'me.p.largura': 'Width (A)',
     'me.p.comprimento': 'Length (B)',
     'me.p.comoMedir': 'How to measure:',
-    'me.p.comoMedirD': 'width (A) from armpit to armpit with the garment flat; length (B) from shoulder to hem.',
-    'me.p.medidasNota': 'Sample measurements: to be confirmed with the partner print shop.',
+    'me.p.comoMedirD':
+      'width (A) from armpit to armpit with the garment flat; length (B) from shoulder to hem.',
+    'me.p.medidasNota':
+      'Sample measurements: to be confirmed with the partner print shop.',
     // Mengo Estúdio nos pedidos (08/11, PR 4)
     'me.sit.RECEBIDO': 'Received',
     'me.sit.EM_PRODUCAO': 'In production',
@@ -3410,19 +3532,24 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.o.acoes': 'Actions',
     'me.o.cancelar': 'Cancel order',
     'me.o.cancelarDica': 'Only while the order is not in production.',
-    'me.o.naoCancela': 'The order is already in production and can no longer be cancelled. After delivery, you can request a return.',
-    'me.o.jaCancelado': 'Order cancelled. The refund goes to the same payment method; timing depends on your bank.',
+    'me.o.naoCancela':
+      'The order is already in production and can no longer be cancelled. After delivery, you can request a return.',
+    'me.o.jaCancelado':
+      'Order cancelled. The refund goes to the same payment method; timing depends on your bank.',
     'me.o.falar': 'Contact the store',
     'me.o.erro': 'Could not cancel right now. Please try again.',
     'me.o.manter': 'Keep order',
     'me.o.m.pergunta.t': 'Cancel order?',
-    'me.o.m.pergunta.x': 'Order {code} is not in production yet. If you cancel, the {v} refund goes to the same payment method.',
+    'me.o.m.pergunta.x':
+      'Order {code} is not in production yet. If you cancel, the {v} refund goes to the same payment method.',
     'me.o.m.pergunta.b': 'Cancel order',
     'me.o.m.enviando.t': 'Cancelling…',
-    'me.o.m.enviando.x': 'We are notifying the print shop. This takes a few seconds.',
+    'me.o.m.enviando.x':
+      'We are notifying the print shop. This takes a few seconds.',
     'me.o.m.enviando.b': 'Cancelling…',
     'me.o.m.falha.t': 'Could not reach the print shop',
-    'me.o.m.falha.x': 'The connection failed and nothing has been cancelled yet. Try again in a moment; if it keeps failing, contact the store.',
+    'me.o.m.falha.x':
+      'The connection failed and nothing has been cancelled yet. Try again in a moment; if it keeps failing, contact the store.',
     'me.o.m.falha.b': 'Try again',
     'me.o.filtro': 'Show orders from',
     'me.o.origem.todos': 'All',
@@ -3435,9 +3562,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.o.devolverDica': 'Defect, production error or change of mind.',
     'me.o.verDevolucao': 'Track the return',
     'me.o.verResultado': 'View the return',
-    'me.o.comDevolucao': 'A return was requested for this order. Track it with the button below.',
-    'me.o.devolucaoConcluida': 'Return completed. See the result with the button below.',
-    'me.o.reimpressao': 'Free reprint: the print shop makes the new item and ships it to you.',
+    'me.o.comDevolucao':
+      'A return was requested for this order. Track it with the button below.',
+    'me.o.devolucaoConcluida':
+      'Return completed. See the result with the button below.',
+    'me.o.reimpressao':
+      'Free reprint: the print shop makes the new item and ships it to you.',
     'me.o.entregue': 'Order delivered. If anything is wrong, request a return.',
     'me.d.pedido': 'Order {code}',
     'me.d.titulo': 'Return',
@@ -3448,7 +3578,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.passo.acomp': 'Tracking',
     'me.d.passo.resultado': 'Result',
     'me.d.indisponivel.t': 'Return not available yet',
-    'me.d.indisponivel.x': 'Returns are available after the order is delivered.',
+    'me.d.indisponivel.x':
+      'Returns are available after the order is delivered.',
     'me.d.voltarPedido': 'Back to the order',
     'me.d.qualMotivo': 'What is the reason?',
     'me.d.m.DEFEITO': 'Defective item',
@@ -3460,9 +3591,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.prefere': 'What would you prefer?',
     'me.d.s.REEMBOLSO': 'Refund',
     'me.d.s.REIMPRESSAO': 'Reprint',
-    'me.d.sd.REEMBOLSO': 'The amount goes back to the same payment method after the print shop receives the item.',
-    'me.d.sd.REIMPRESSAO': 'The print shop makes an identical new item at no cost and ships it to you.',
-    'me.d.arrependimento': 'Change of mind: the return becomes a refund, within the withdrawal period (business rule to be confirmed).',
+    'me.d.sd.REEMBOLSO':
+      'The amount goes back to the same payment method after the print shop receives the item.',
+    'me.d.sd.REIMPRESSAO':
+      'The print shop makes an identical new item at no cost and ships it to you.',
+    'me.d.arrependimento':
+      'Change of mind: the return becomes a refund, within the withdrawal period (business rule to be confirmed).',
     'me.d.conte': 'Tell us what happened (optional)',
     'me.d.enviando': 'Sending…',
     'me.d.continuar': 'Continue',
@@ -3472,16 +3606,20 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.comoEnviar': 'How to ship the item',
     'me.d.codigo': 'Shipping code (sample)',
     'me.d.i1': 'Put the T-shirt, with its label, in a sealed package.',
-    'me.d.i2': 'Take it to a post office within 7 days and give the shipping code.',
+    'me.d.i2':
+      'Take it to a post office within 7 days and give the shipping code.',
     'me.d.i3': 'Keep the receipt. Shipping is paid by the store.',
     'me.d.resumo': 'Reason: {m} · {s}',
     'me.d.enviei': 'I have shipped the item',
     'me.d.r.reimpressao': 'Reprint on the way',
     'me.d.r.reembolso': 'Refund approved',
-    'me.d.r.reimpressaoX': 'The print shop confirmed receipt and is making an identical new item at no cost. It follows the progress of a new order.',
-    'me.d.r.reembolsoX': 'The print shop confirmed receipt. The {v} refund goes to the same payment method; timing depends on your bank.',
+    'me.d.r.reimpressaoX':
+      'The print shop confirmed receipt and is making an identical new item at no cost. It follows the progress of a new order.',
+    'me.d.r.reembolsoX':
+      'The print shop confirmed receipt. The {v} refund goes to the same payment method; timing depends on your bank.',
     'me.d.aguardando': 'Waiting for the print shop.',
-    'me.d.aguardandoX': 'Confirming receipt takes a few days. We will let you know by e-mail.',
+    'me.d.aguardandoX':
+      'Confirming receipt takes a few days. We will let you know by e-mail.',
     'me.d.verReimpressao': 'View reprint order {code}',
     'me.d.a.solicitada': 'Return requested',
     'me.d.a.enviada': 'Item shipped by you',
@@ -3492,9 +3630,12 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.d.a.aguardando': 'awaiting confirmation',
     'me.d.a.depois': 'after confirmation',
     'me.demo.titulo': 'Demo panel',
-    'me.demo.sub': 'Presenter area: separate from the fan journey and outside the store menus.',
-    'me.demo.aviso': 'Everything here is simulated and only applies to the demo test users. Nothing is charged or sent to a real print shop.',
-    'me.demo.proibido': 'The demo panel is only for test users (torcedorN@example.com).',
+    'me.demo.sub':
+      'Presenter area: separate from the fan journey and outside the store menus.',
+    'me.demo.aviso':
+      'Everything here is simulated and only applies to the demo test users. Nothing is charged or sent to a real print shop.',
+    'me.demo.proibido':
+      'The demo panel is only for test users (torcedorN@example.com).',
     'me.demo.erro': 'Could not reach the server. Please try again.',
     'me.demo.relogio': 'Demo clock',
     'me.demo.agora': 'Now (Brasília):',
@@ -3503,7 +3644,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.demo.mais1d': '+1 day',
     'me.demo.mais7d': '+7 days',
     'me.demo.horaReal': 'Real time',
-    'me.demo.relogioNota': 'Moving the clock forward changes the prints’ band (New → Last days → Last 48 h → Ended) on every screen.',
+    'me.demo.relogioNota':
+      'Moving the clock forward changes the prints’ band (New → Last days → Last 48 h → Ended) on every screen.',
     'me.demo.prazo': 'Deadline of a print',
     'me.demo.situacao': 'Status:',
     'me.demo.sit.ENCERRADA': 'Ended',
@@ -3519,12 +3661,14 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.demo.pag.APROVAR': 'Approve',
     'me.demo.pag.RECUSAR_UMA_VEZ': 'Decline once',
     'me.demo.pag.RECUSAR': 'Always decline',
-    'me.demo.pagNota': '“Decline once”: the first attempt is declined and the next approved, with no duplicate order. Applies to carts with a Studio T-shirt.',
+    'me.demo.pagNota':
+      '“Decline once”: the first attempt is declined and the next approved, with no duplicate order. Applies to carts with a Studio T-shirt.',
     'me.demo.cancelamento': 'Print shop answer to cancellation',
     'me.demo.can.ACEITO': 'Accepts',
     'me.demo.can.RECUSADO': 'Refuses (in production)',
     'me.demo.can.FALHA': 'Connection failure',
-    'me.demo.canNota': 'Refusal and failure apply to one cancellation request; then it accepts again.',
+    'me.demo.canNota':
+      'Refusal and failure apply to one cancellation request; then it accepts again.',
     'me.demo.pedidos': 'Your Studio orders',
     'me.demo.semPedidos': 'No Mengo Estúdio order for this user yet.',
     'me.demo.pedido': 'Order',
@@ -3536,7 +3680,8 @@ export const FLA_TEXTS: Record<FlaLang, Record<string, string>> = {
     'me.demo.avisosX': '{n} sign-ups, {p} waiting for notice.',
     'me.demo.relancar': 'Simulate relaunch (notify all)',
     'me.demo.restaurar': 'Reset the demo',
-    'me.demo.restaurarX': 'Puts the clock, deadlines and simulated answers back to the starting point. Test orders stay.',
+    'me.demo.restaurarX':
+      'Puts the clock, deadlines and simulated answers back to the starting point. Test orders stay.',
     'me.demo.restaurarB': 'Reset demo data',
   },
 };

@@ -276,10 +276,15 @@ public class SocioMemberHtml
 					l("history.points.voucher"), l("history.origin"), l("history.state")));
 			for (final br.com.flamengo.matchday.socio.SocioPoints.Redemption r : p.redemptions)
 			{
-				final String state = r.cancelledAt == null
-						? "<b style=\"color:#107e3e\">" + esc(l("redemption.valid")) + "</b>"
-						: "<span style=\"color:#6a7d8f\">" + esc(MessageFormat.format(l("redemption.cancelled"), date(r.cancelledAt)))
-								+ "</span>";
+				final String state = r.cancelledAt != null
+						? "<span style=\"color:#6a7d8f\">" + esc(MessageFormat.format(l("redemption.cancelled"), date(r.cancelledAt)))
+								+ "</span>"
+						: r.usedAt != null
+								? "<span style=\"color:#556b82\">" + esc(MessageFormat.format(l("redemption.used"), date(r.usedAt))) + "</span>"
+								: r.expired
+										? "<span style=\"color:#8a5a00\">"
+												+ esc(MessageFormat.format(l("redemption.expired"), date(r.expiredAt))) + "</span>"
+										: "<b style=\"color:#107e3e\">" + esc(l("redemption.valid")) + "</b>";
 				h.append("<tr>").append(td(dateTime(r.date), "white-space:nowrap")).append(td(esc(r.experienceName), ""))
 						.append(td(esc(number(r.points)), "white-space:nowrap"))
 						.append(td("<code>" + esc(r.voucher) + "</code>", "white-space:nowrap")).append(td(esc(r.origin), ""))
@@ -445,7 +450,7 @@ public class SocioMemberHtml
 		{
 			return "#107e3e";
 		}
-		if ("RESGATE_CANCELADO".equals(type))
+		if ("RESGATE_CANCELADO".equals(type) || "VOUCHER_EXPIRADO".equals(type))
 		{
 			return "#b45309";
 		}

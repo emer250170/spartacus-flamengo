@@ -1,0 +1,9 @@
+# Expiração de ingressos e vouchers não utilizados (17/12), a cada 10 minutos
+INSERT_UPDATE ServicelayerJob;code[unique=true];springId
+;flaExpiracaoJob;flaExpiracaoJob
+
+INSERT_UPDATE CronJob;code[unique=true];job(code);sessionLanguage(isocode);sessionUser(uid);logToDatabase[default=false];logToFile[default=false]
+;flaExpiracaoCronJob;flaExpiracaoJob;pt;admin
+
+INSERT_UPDATE Trigger;cronjob(code)[unique=true];cronExpression;active
+;flaExpiracaoCronJob;0 0/10 * * * ?;true

@@ -13,12 +13,16 @@ import {
 
 type Filtro = 'all' | TicketStatus;
 
-/** Cor do selo (fla-badge): verde válido, âmbar aguardando, azul utilizado, cinza cancelado */
+/**
+ * Cor do selo (fla-badge): verde válido, âmbar aguardando, azul utilizado, cinza cancelado,
+ * vermelho expirado (não utilizado até o prazo, 17/12)
+ */
 const TONE: Record<TicketStatus, string> = {
   VALIDO: 'green',
   AGUARDANDO_PAGAMENTO: 'amber',
   UTILIZADO: 'blue',
   CANCELADO: 'grey',
+  EXPIRADO: 'red',
 };
 
 interface GameGroup {
@@ -81,13 +85,18 @@ export class FlaMyTicketsComponent {
           { key: 'all', n: all.length },
           { key: 'VALIDO', n: count('VALIDO') },
         ];
-        (['AGUARDANDO_PAGAMENTO', 'UTILIZADO', 'CANCELADO'] as const).forEach(
-          (k) => {
-            if (count(k)) {
-              filters.push({ key: k, n: count(k) });
-            }
+        (
+          [
+            'AGUARDANDO_PAGAMENTO',
+            'UTILIZADO',
+            'EXPIRADO',
+            'CANCELADO',
+          ] as const
+        ).forEach((k) => {
+          if (count(k)) {
+            filters.push({ key: k, n: count(k) });
           }
-        );
+        });
         const groups = new Map<string, GameGroup>();
         all.forEach((t) => {
           const key = t.game?.code ?? '-';
